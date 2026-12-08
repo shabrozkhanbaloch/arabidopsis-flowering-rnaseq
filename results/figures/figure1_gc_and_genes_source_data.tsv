@@ -1,0 +1,16 @@
+panel	label	compartment	measure	value
+a	Chr1	nuclear	gc_pct	35.8736
+a	Chr2	nuclear	gc_pct	35.8643
+a	Chr3	nuclear	gc_pct	36.3311
+a	Chr4	nuclear	gc_pct	36.204
+a	Chr5	nuclear	gc_pct	35.9389
+a	Mt	mitochondrion	gc_pct	44.7695
+a	Pt	chloroplast	gc_pct	36.2938
+a	E. coli	bacterium	gc_pct	50.7907
+b	Chr1	nuclear	protein_coding_genes	7149.0
+b	Chr2	nuclear	protein_coding_genes	4315.0
+b	Chr3	nuclear	protein_coding_genes	5455.0
+b	Chr4	nuclear	protein_coding_genes	4174.0
+b	Chr5	nuclear	protein_coding_genes	6327.0
+b	Mt	mitochondrion	protein_coding_genes	120.0
+b	Pt	chloroplast	protein_coding_genes	88.0

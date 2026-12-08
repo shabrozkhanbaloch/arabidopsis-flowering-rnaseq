@@ -1,0 +1,43 @@
+# Downloaded and derived data: the workflow re-creates all of it (`make run`).
+ref/
+resources/
+logs/
+.snakemake/
+
+# Results: only the small, final outputs are kept, so the figures and tables linked from
+# README.md can be read on GitHub without running the workflow. Everything else is rebuilt.
+results/*
+!results/figures/
+!results/tables/
+!results/qc/
+!results/SUBMISSION.md
+!results/run_info.txt
+!results/rnaseq/
+results/rnaseq/*
+!results/rnaseq/flc_dependent_genes.tsv
+!results/rnaseq/qc/
+!results/rnaseq/variation/
+!results/rnaseq/deseq2/
+results/rnaseq/deseq2/*
+!results/rnaseq/deseq2/summary.tsv
+!results/rnaseq/deseq2/coldata.tsv
+!results/rnaseq/deseq2/FRI_effect.tsv
+!results/rnaseq/deseq2/vernalisation_effect.tsv
+!results/rnaseq/deseq2/FRI_V_vs_Col.tsv
+!results/rnaseq/deseq2/sessionInfo.txt
+!results/rnaseq/sensitivity/
+results/rnaseq/sensitivity/significant_genes.tsv
+!results/rnaseq/genotype/
+results/rnaseq/genotype/*
+!results/rnaseq/genotype/genotype_report.txt
+!results/rnaseq/genotype/fri_genotype.tsv
+!results/rnaseq/genotype/introgression.bed
+
+# Third-party text that may not be redistributed (the paper is copyright Wiley / New Phytologist).
+docs/paper_txt.md
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/

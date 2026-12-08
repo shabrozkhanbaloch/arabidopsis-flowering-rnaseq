@@ -1,0 +1,28 @@
+FRI (AT4G00650) allele per sample, from 14 variant sites in and around the gene (0 insertions/deletions).
+Col = reference allele (broken FRI); Col-FRI = the other strain's allele (working FRI).
+  Col_NV_1   Col      other-strain allele in 0/152 reads
+  Col_NV_2   Col      other-strain allele in 0/74 reads
+  Col_NV_3   Col      other-strain allele in 0/45 reads
+  Col_NV_4   Col      other-strain allele in 0/67 reads
+  Col_NV_5   Col      other-strain allele in 0/64 reads
+  Col_NV_6   Col      other-strain allele in 0/105 reads
+  Col_NV_7   Col      other-strain allele in 2/95 reads
+  Col_NV_8   Col      other-strain allele in 0/64 reads
+  Col_NV_9   Col      other-strain allele in 2/51 reads
+  Col_NV_10  Col-FRI  other-strain allele in 52/52 reads   <-- label says Col
+  Col_NV_11  Col      other-strain allele in 0/130 reads
+  Col_NV_12  Col      other-strain allele in 3/149 reads
+  FRI_NV_1   Col-FRI  other-strain allele in 81/81 reads
+  FRI_NV_2   Col-FRI  other-strain allele in 56/56 reads
+  FRI_NV_3   Col-FRI  other-strain allele in 66/66 reads
+  FRI_NV_4   Col-FRI  other-strain allele in 146/146 reads
+  FRI_NV_5   Col-FRI  other-strain allele in 80/80 reads
+  FRI_NV_6   Col-FRI  other-strain allele in 83/83 reads
+  FRI_V_1    Col-FRI  other-strain allele in 47/48 reads
+  FRI_V_2    Col-FRI  other-strain allele in 55/55 reads
+  FRI_V_3    Col-FRI  other-strain allele in 83/83 reads
+  FRI_V_4    Col-FRI  other-strain allele in 78/79 reads
+  FRI_V_5    Col-FRI  other-strain allele in 76/76 reads
+  FRI_V_6    Col-FRI  other-strain allele in 84/84 reads
+MISMATCH: Col_NV_10: the FRI allele does not match the label.
+Introgressed segment on chromosome 4: 11,538-1,065,554 bp (1.05 Mb), traced from 735 marker sites; 2 marker sites lie elsewhere on the chromosome.

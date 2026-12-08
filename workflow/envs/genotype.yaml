@@ -1,0 +1,10 @@
+# Read alignment and variant calling for the genotype checks (FRI allele, introgressed segment).
+# Used by rules in workflow/rules/genotype.smk; Snakemake builds it with --sdm conda.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - minimap2=2.31     # splice-aware alignment of short RNA-seq reads (-x splice:sr)
+  - samtools=1.25
+  - bcftools=1.25

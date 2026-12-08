@@ -1,0 +1,13 @@
+contrast	hidden_factors	residual_variance_removed	sig_2fold	sig_any_change	kept_from_main	lost_from_main	new	lfc_spearman_vs_main
+FRI_effect	0	0.0	7	67	67	0	0	1.0
+FRI_effect	1	0.308	7	396	67	0	329	0.986
+FRI_effect	2	0.463	7	776	57	10	719	0.984
+FRI_effect	3	0.585	9	1498	57	10	1441	0.98
+vernalisation_effect	0	0.0	8	40	40	0	0	1.0
+vernalisation_effect	1	0.308	10	85	40	0	45	0.999
+vernalisation_effect	2	0.463	11	177	40	0	137	0.991
+vernalisation_effect	3	0.585	13	285	40	0	245	0.983
+FRI_V_vs_Col	0	0.0	8	101	101	0	0	1.0
+FRI_V_vs_Col	1	0.308	13	646	85	16	561	0.984
+FRI_V_vs_Col	2	0.463	13	1026	95	6	931	0.976
+FRI_V_vs_Col	3	0.585	15	1738	94	7	1644	0.971

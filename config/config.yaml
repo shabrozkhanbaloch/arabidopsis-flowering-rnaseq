@@ -1,0 +1,134 @@
+# ---------------------------------------------------------------------------
+# All settings live here. Change a value, re-run `snakemake`, and only the
+# affected steps are redone.
+# ---------------------------------------------------------------------------
+
+# Ensembl Plants release (pinned so results never drift silently).
+ensembl_release: 63
+
+arabidopsis:
+  label: "Arabidopsis thaliana (TAIR10, Ensembl Plants r63)"
+  fasta_url: "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/fasta/arabidopsis_thaliana/dna/Arabidopsis_thaliana.TAIR10.dna.toplevel.fa.gz"
+  fasta_checksums_url: "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/fasta/arabidopsis_thaliana/dna/CHECKSUMS"
+  gff3_url: "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/gff3/arabidopsis_thaliana/Arabidopsis_thaliana.TAIR10.63.gff3.gz"
+  gff3_checksums_url: "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/gff3/arabidopsis_thaliana/CHECKSUMS"
+  # Which sequence belongs to which cell compartment.
+  compartments:
+    "1": nuclear
+    "2": nuclear
+    "3": nuclear
+    "4": nuclear
+    "5": nuclear
+    Mt: mitochondrion
+    Pt: chloroplast
+  expected_sequences: ["1", "2", "3", "4", "5", "Mt", "Pt"]
+
+# Gene for task step 5 (FLOWERING LOCUS C).
+gene_of_interest: "AT5G10140"
+
+# Bacterial comparison genome. Escherichia coli K-12 MG1655 is the standard
+# reference bacterium (NCBI RefSeq GCF_000005845.2).
+bacterium:
+  name: "Escherichia coli K-12 MG1655"
+  short: "E. coli"
+  fasta_url: "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz"
+  md5_url: "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/md5checksums.txt"
+
+# Cross-check tolerance between our Python GC% and seqkit's GC% (percentage points).
+gc_tolerance: 0.01
+
+# ---------------------------------------------------------------------------
+# Stage 2: RNA-seq. Set enabled: false to run only stage 1 (no 16 GB download).
+# ---------------------------------------------------------------------------
+rnaseq:
+  enabled: true
+  project: PRJNA1010891            # Huang, Schmitt & Runcie, New Phytologist 2024 (leaf RNA-seq)
+  samples: config/samples.tsv      # generated once from ENA, kept with the code
+  # Where reads come from:
+  #   sra_aws: NCBI SRA files from the AWS open-data mirror, checked with vdb-validate and
+  #            converted with fasterq-dump (fast; read counts checked against the sample sheet)
+  #   ena:     gzipped FASTQ from EBI, checked against ENA's MD5 (slow from some networks)
+  fastq_source: sra_aws
+  # salmon library type. First run used automatic detection (-l A): 23 of 24 samples were IU
+  # (paired, unstranded); FRI_NV_4 was guessed ISR with only 79% compatible fragments and a
+  # 77% mapping rate. All samples are therefore quantified as IU so they are counted the same way.
+  # Note: unstranded reads cannot separate FLC from its antisense transcript COOLAIR.
+  salmon_libtype: IU
+  cdna_url: "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/fasta/arabidopsis_thaliana/cdna/Arabidopsis_thaliana.TAIR10.cdna.all.fa.gz"
+  cdna_checksums_url: "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/fasta/arabidopsis_thaliana/cdna/CHECKSUMS"
+  ncrna_url: "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/fasta/arabidopsis_thaliana/ncrna/Arabidopsis_thaliana.TAIR10.ncrna.fa.gz"
+  ncrna_checksums_url: "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/fasta/arabidopsis_thaliana/ncrna/CHECKSUMS"
+
+  # Samples left out of the statistics (they stay in the read-QC and genotype figures).
+  # Col_NV_10 is labelled Col but its reads carry the working (Col-FRI) FRI allele in 52 of 52 reads,
+  # and its FLC level matches Col-FRI: a mislabelled Col-FRI plant.
+  # See results/rnaseq/genotype/genotype_report.txt. To keep it in: exclude_samples: []
+  exclude_samples: [Col_NV_10]
+
+  # Chromosomes whose genes are not tested. Organelle gene counts depend on how much organelle RNA each
+  # library captured (the mitochondrial gene atp9 otherwise appears as a million-fold "change").
+  exclude_chromosomes: [Mt, Pt]
+
+  group_levels: [Col_NV, FRI_NV, FRI_V]
+  group_labels:
+    Col_NV: "Col, not vernalised"
+    FRI_NV: "Col-FRI, not vernalised"
+    FRI_V: "Col-FRI, vernalised"
+  contrasts:
+    # Labels always read "<test> vs <reference>": a positive fold change means higher in <test>.
+    # short = axis label in Supplementary Figure S5.
+    - {name: FRI_effect, test: FRI_NV, reference: Col_NV, label: "Col-FRI vs Col (not vernalised)", short: "FRI effect"}
+    - {name: vernalisation_effect, test: FRI_V, reference: FRI_NV, label: "Vernalised vs not vernalised Col-FRI", short: "Cold effect"}
+    - {name: FRI_V_vs_Col, test: FRI_V, reference: Col_NV, label: "Vernalised Col-FRI vs Col", short: "Vernalised FRI vs Col"}
+
+  # Roles of the contrasts in the biological story (Figures 7-9, FLC-dependent genes):
+  #   fri = effect of FRI, cold = effect of vernalisation, reset = vernalised Col-FRI vs Col.
+  story: {fri: FRI_effect, cold: vernalisation_effect, reset: FRI_V_vs_Col}
+  # Genes on the flowering pathway drawn in Figure 7 (id: display name).
+  pathway_genes:
+    AT4G00650: FRI
+    AT5G10140: FLC
+    AT1G77080: FLM/MAF1
+    AT5G65060: MAF3
+    AT1G65480: FT
+    AT4G20370: TSF
+    AT2G45660: SOC1
+    AT4G22950: AGL19
+  # Sensitivity check: refit with 1..max_factors hidden factors estimated from the residuals
+  # and compare with the main results (key genes = pathway_genes above).
+  sensitivity:
+    max_factors: 3
+  # Gene sets used to explain the main axes of variation (PC1, PC2) in Supplementary Figure S4.
+  # Score per plant = mean z-score of the set's genes (variance-stabilised expression).
+  signatures:
+    "Anthocyanin (red pigment)":     # PAP1, CHS/TT4, DFR, LDOX, UF3GT, PAP2, F3H
+      [AT1G56650, AT5G13930, AT5G42800, AT4G22880, AT5G54060, AT1G66390, AT3G51240]
+    "Light harvesting":              # LHCB1.1-1.3, LHCB2.2, LHCB3, LHCB4.2
+      [AT1G29920, AT1G29910, AT1G29930, AT2G05070, AT5G54270, AT3G08940]
+    "High-light stress":             # ELIP1, ELIP2, HY5
+      [AT3G22840, AT4G14690, AT5G11260]
+    "Morning clock":                 # CCA1, LHY, PRR9, PRR7
+      [AT2G46830, AT1G01060, AT2G46790, AT5G02810]
+    "Evening clock":                 # TOC1, GI, LUX, ELF4, ELF3
+      [AT5G61380, AT1G22770, AT3G46640, AT2G40080, AT2G25930]
+    "Senescence":                    # SAG12, SAG13, SEN1
+      [AT5G45890, AT2G29350, AT4G35770]
+  # Genotype checks from the reads (FRI allele, introgressed segment). Chromosome 4 holds FRI.
+  genotype:
+    chromosome: "4"
+
+  alpha: 0.05            # false discovery rate
+  lfc_threshold: 1       # tested |log2 fold change|, i.e. at least a 2-fold change
+  min_count: 10          # keep genes with >= min_count reads ...
+  min_samples: 6         # ... in at least this many samples (size of the smallest group)
+  min_pct_mapped: 80     # QC warning below this mapping rate
+
+  fri_gene: AT4G00650    # FRIGIDA; genes within fri_window bp are flagged "near_FRI"
+  fri_window: 1000000
+  control_gene: AT5G10140   # FLC, the positive control
+  marker_genes:             # shown in Figure 5 (FT and SOC1 descriptive only)
+    AT5G10140: FLC
+    AT1G65480: FT
+    AT2G45660: SOC1
+    AT4G00650: FRI
+  threads: 8

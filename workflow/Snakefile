@@ -1,0 +1,80 @@
+# =============================================================================
+# Arabidopsis thaliana (TAIR10) genome basics: Snakemake workflow
+#
+#   snakemake --cores 4          run everything
+#   snakemake -n                 dry run: show what would be done
+#   snakemake --dag | dot -Tsvg > dag.svg    draw the workflow
+#
+# Every analysis step is one rule; every rule calls one Python module via
+# `python -m arabi <command>` (see src/arabi/).
+# =============================================================================
+
+from pathlib import Path
+import json
+
+configfile: "config/config.yaml"
+
+# Make the src/ package importable for every shell command.
+PY = f"PYTHONPATH={Path(workflow.basedir).parent / 'src'} python -m arabi"
+
+# The Python package source is declared as an input of every rule that uses it,
+# so editing a module re-runs the affected steps (Snakemake tracks file times).
+CODE = sorted(str(p) for p in (Path(workflow.basedir).parent / "src" / "arabi").glob("*.py"))
+
+AT = config["arabidopsis"]
+BAC = config["bacterium"]
+GENE = config["gene_of_interest"]
+
+
+include: "rules/download.smk"
+include: "rules/genome_stats.smk"
+include: "rules/annotation.smk"
+include: "rules/report.smk"
+
+RNASEQ_TARGETS = []
+if config["rnaseq"]["enabled"]:
+    include: "rules/rnaseq.smk"
+    include: "rules/genotype.smk"
+    include: "rules/robustness.smk"
+    RNASEQ_TARGETS = [
+        "results/rnaseq/multiqc/multiqc_report.html",
+        "results/rnaseq/qc/sample_qc.tsv",
+        "results/rnaseq/qc/positive_control.txt",
+        "results/rnaseq/deseq2",
+        "results/figures/figure6_top_genes_heatmap.pdf",
+        "results/rnaseq/genotype/genotype_report.txt",
+        "results/rnaseq/flc_dependent_genes.tsv",
+        "results/figures/figure7_flowering_pathway.pdf",
+        "results/rnaseq/variation/report.txt",
+    ]
+
+
+rule figures_readme:
+    """Plain-language explanation of every figure, with the numbers filled in."""
+    input:
+        code=CODE,
+        fig1="results/figures/figure1_gc_and_genes.pdf",
+        rnaseq=RNASEQ_TARGETS,
+    output:
+        "results/figures/README.md",
+    shell:
+        "{PY} figures-readme --config config/config.yaml --figures-dir results/figures "
+        "--results-dir results --out {output}"
+
+
+rule all:
+    default_target: True     # run this when snakemake is called without a target
+    input:
+        "results/figures/README.md",
+        RNASEQ_TARGETS,
+        "results/tables/chromosome_table.tsv",
+        "results/tables/protein_coding_genes_per_chromosome.tsv",
+        f"results/tables/{GENE}_transcripts.tsv",
+        f"results/tables/{GENE}_first_transcript_exons.tsv",
+        "results/tables/gc_by_compartment.tsv",
+        "results/SUBMISSION.md",
+        expand("results/figures/figure1_gc_and_genes.{ext}", ext=["pdf", "svg", "png", "tiff"]),
+        "results/figures/figure1_gc_and_genes_legend.md",
+        "results/qc/crosscheck.txt",
+        "results/qc/slide_commands_output.txt",
+        "results/run_info.txt",

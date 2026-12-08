@@ -1,0 +1,17 @@
+date_utc:        2026-12-08T11:15:20Z
+host:            Linux 7.0.0-44-generic x86_64
+git_commit:      not a git repository
+ensembl_release: 63
+
+## downloads (verified)
+OK	bsd_sum	52039 35609	Arabidopsis_thaliana.TAIR10.dna.toplevel.fa.gz
+OK	bsd_sum	53036 9348	Arabidopsis_thaliana.TAIR10.63.gff3.gz
+OK	md5	c13d459b5caa702ff7e1f26fe44b8ad7	GCF_000005845.2_ASM584v2_genomic.fna.gz
+
+## tools
+snakemake  9.27.2
+samtools 1.25
+seqkit v2.14.0
+Python 3.12.16
+pandas 3.1.2
+matplotlib 3.11.2

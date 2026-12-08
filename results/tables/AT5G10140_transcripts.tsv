@@ -1,0 +1,5 @@
+transcript_id	type	is_first	chromosome	start	end	strand	n_exons
+AT5G10140.1	mRNA	True	5	3173382	3179448	-	7
+AT5G10140.2	mRNA	False	5	3173497	3179448	-	7
+AT5G10140.3	mRNA	False	5	3173497	3179448	-	8
+AT5G10140.4	mRNA	False	5	3173497	3179448	-	6

@@ -1,0 +1,11 @@
+# Package metadata and test settings. Read by pytest (and by pip, if you install the package).
+[project]
+name = "arabi"
+version = "1.0.0"
+description = "First look at the Arabidopsis thaliana TAIR10 genome: GC%, gene counts, FLC exons"
+requires-python = ">=3.10"
+dependencies = ["pandas", "matplotlib", "pyyaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]   # lets tests import the package without installing it
+testpaths = ["tests"]

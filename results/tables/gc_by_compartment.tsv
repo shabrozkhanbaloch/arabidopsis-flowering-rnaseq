@@ -1,0 +1,5 @@
+organism	compartment	n_sequences	length_bp	gc_pct
+Arabidopsis thaliana	nuclear	5	119146348	36.03
+Arabidopsis thaliana	chloroplast	1	154478	36.29
+Arabidopsis thaliana	mitochondrion	1	366924	44.77
+Escherichia coli K-12 MG1655	bacterium	1	4641652	50.79

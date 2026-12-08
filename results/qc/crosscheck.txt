@@ -1,0 +1,23 @@
+PASS  sequence set ['1', '2', '3', '4', '5', 'Mt', 'Pt'] == expected ['1', '2', '3', '4', '5', 'Mt', 'Pt']
+PASS  1: length 30427671 == faidx 30427671
+PASS  1: GC% 35.8736 vs seqkit 35.87 (tol 0.01)
+PASS  2: length 19698289 == faidx 19698289
+PASS  2: GC% 35.8643 vs seqkit 35.86 (tol 0.01)
+PASS  3: length 23459830 == faidx 23459830
+PASS  3: GC% 36.3311 vs seqkit 36.33 (tol 0.01)
+PASS  4: length 18585056 == faidx 18585056
+PASS  4: GC% 36.2040 vs seqkit 36.20 (tol 0.01)
+PASS  5: length 26975502 == faidx 26975502
+PASS  5: GC% 35.9389 vs seqkit 35.94 (tol 0.01)
+PASS  Mt: length 366924 == faidx 366924
+PASS  Mt: GC% 44.7695 vs seqkit 44.77 (tol 0.01)
+PASS  Pt: length 154478 == faidx 154478
+PASS  Pt: GC% 36.2938 vs seqkit 36.29 (tol 0.01)
+PASS  1: protein-coding genes 7149 == awk 7149
+PASS  2: protein-coding genes 4315 == awk 4315
+PASS  3: protein-coding genes 5455 == awk 5455
+PASS  4: protein-coding genes 4174 == awk 4174
+PASS  5: protein-coding genes 6327 == awk 6327
+PASS  Mt: protein-coding genes 120 == awk 120
+PASS  Pt: protein-coding genes 88 == awk 88
+ALL CHECKS PASSED

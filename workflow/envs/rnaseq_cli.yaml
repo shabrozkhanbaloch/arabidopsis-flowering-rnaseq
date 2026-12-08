@@ -1,0 +1,13 @@
+# Command-line RNA-seq tools (read trimming, quantification, QC report).
+# Used by rules with `conda: "../envs/rnaseq_cli.yaml"`; Snakemake builds it with --sdm conda.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - fastp=1.4.0
+  - salmon=2.12.0
+  - multiqc=1.35
+  - sra-tools=3.4.1   # vdb-validate + fasterq-dump (reads from the NCBI SRA mirror on AWS)
+  - pigz=2.8          # parallel gzip
+  - coreutils

@@ -1,0 +1,20 @@
+PC1 (33% of variation): share explained by group, day, block: group 7%, date 1%, block 2%. Strongest gene sets: Anthocyanin (red pigment) r = -0.95; Light harvesting r = 0.84.
+PC2 (21% of variation): share explained by group, day, block: group 8%, date 51%, block 0%. Strongest gene sets: Senescence r = 0.85; Evening clock r = 0.38.
+Hidden factor W1 vs PC1: r = 0.93; strongest gene set: Anthocyanin (red pigment) (r = -0.93).
+Note: 1 gene(s) of 'Morning clock' were not tested (too few reads) and were skipped.
+Note: 2 gene(s) of 'Senescence' were not tested (too few reads) and were skipped.
+
+Sensitivity (plain test, FDR < 0.05):
+  FRI_effect             0 factors:   67 genes (kept 67, lost 0, new 0); fold-change agreement with main model rho = 1.00
+  FRI_effect             1 factors:  396 genes (kept 67, lost 0, new 329); fold-change agreement with main model rho = 0.99
+  FRI_effect             2 factors:  776 genes (kept 57, lost 10, new 719); fold-change agreement with main model rho = 0.98
+  FRI_effect             3 factors: 1498 genes (kept 57, lost 10, new 1441); fold-change agreement with main model rho = 0.98
+  vernalisation_effect   0 factors:   40 genes (kept 40, lost 0, new 0); fold-change agreement with main model rho = 1.00
+  vernalisation_effect   1 factors:   85 genes (kept 40, lost 0, new 45); fold-change agreement with main model rho = 1.00
+  vernalisation_effect   2 factors:  177 genes (kept 40, lost 0, new 137); fold-change agreement with main model rho = 0.99
+  vernalisation_effect   3 factors:  285 genes (kept 40, lost 0, new 245); fold-change agreement with main model rho = 0.98
+  FRI_V_vs_Col           0 factors:  101 genes (kept 101, lost 0, new 0); fold-change agreement with main model rho = 1.00
+  FRI_V_vs_Col           1 factors:  646 genes (kept 85, lost 16, new 561); fold-change agreement with main model rho = 0.98
+  FRI_V_vs_Col           2 factors: 1026 genes (kept 95, lost 6, new 931); fold-change agreement with main model rho = 0.98
+  FRI_V_vs_Col           3 factors: 1738 genes (kept 94, lost 7, new 1644); fold-change agreement with main model rho = 0.97
+Flowering genes changed by cold in every model: FLC, FLM/MAF1, MAF3, FT, TSF, SOC1, AGL19.

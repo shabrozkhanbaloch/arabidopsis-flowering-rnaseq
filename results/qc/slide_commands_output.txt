@@ -1,0 +1,29 @@
+# 1) Chromosome names and lengths
+1	30427671
+2	19698289
+3	23459830
+4	18585056
+5	26975502
+Mt	366924
+Pt	154478
+
+# 2) Base composition (GC%) per chromosome  [name, length, GC]
+1	30427671	35.87
+2	19698289	35.86
+3	23459830	36.33
+4	18585056	36.20
+5	26975502	35.94
+Mt	366924	44.77
+Pt	154478	36.29
+
+# 3) Count protein-coding genes in the annotation
+27628
+
+# 4) Genes per chromosome (ALL biotypes, as on the slide)
+   7156 1
+   4317 2
+   5460 3
+   4180 4
+   6332 5
+    122 Mt
+     88 Pt

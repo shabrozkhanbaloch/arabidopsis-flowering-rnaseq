@@ -1,0 +1,9 @@
+sequence	compartment	protein_coding_genes
+1	nuclear	7149
+2	nuclear	4315
+3	nuclear	5455
+4	nuclear	4174
+5	nuclear	6327
+Mt	mitochondrion	120
+Pt	chloroplast	88
+Total	all	27628

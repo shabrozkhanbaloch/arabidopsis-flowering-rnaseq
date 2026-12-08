@@ -1,0 +1,4 @@
+contrast	test	reference	genes_tested	up	down	up_near_FRI	down_near_FRI
+FRI_effect	FRI_NV	Col_NV	17026	3	4	0	4
+vernalisation_effect	FRI_V	FRI_NV	17026	4	4	0	0
+FRI_V_vs_Col	FRI_V	Col_NV	17026	2	6	0	4

@@ -1,0 +1,22 @@
+# Conda environment for the Arabidopsis genome-basics workflow.
+# Versions are pinned so that every run uses exactly the same tools.
+# An exact, platform-specific lock file is written by install.sh to
+# environment.lock.txt (rebuild with: conda create -n arabidopsis --file environment.lock.txt).
+name: arabidopsis
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.12.16
+  - snakemake-minimal=9.27.2
+  - samtools=1.25
+  - seqkit=2.14.0
+  - pandas=3.1.2
+  - matplotlib-base=3.11.2
+  - pyyaml=6.0.3
+  - pytest=9.2.0
+  - cmcrameri=2.0.2       # Crameri scientific colour maps (batlow, vik)
+  - graphviz=14.1.2       # draws the workflow diagram (docs/workflow.svg)
+  - curl
+  - coreutils

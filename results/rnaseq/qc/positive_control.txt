@@ -1,0 +1,5 @@
+AT5G10140 median normalised counts: Col_NV 2, FRI_NV 294, FRI_V 5
+PASS  FRI raises FLC (FRI_NV > Col_NV)
+PASS  vernalisation lowers FLC (FRI_V < FRI_NV)
+No sample has an FLC level typical of the other genotype
+POSITIVE CONTROL PASSED
