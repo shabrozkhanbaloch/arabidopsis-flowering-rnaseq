@@ -39,12 +39,23 @@ def _style():
         "legend.fontsize": 6, "axes.linewidth": 0.5, "xtick.major.width": 0.5, "ytick.major.width": 0.5,
         "xtick.major.size": 2.5, "ytick.major.size": 2.5, "xtick.direction": "out", "ytick.direction": "out",
         "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42, "ps.fonttype": 42,
-        "svg.fonttype": "none", "savefig.dpi": 600, "figure.dpi": 150, "axes.edgecolor": "#222222",
+        "svg.fonttype": "none", "svg.hashsalt": "arabi", "savefig.dpi": 600, "figure.dpi": 150, "axes.edgecolor": "#222222",
         "text.color": "#222222", "axes.labelcolor": "#222222", "xtick.color": "#222222", "ytick.color": "#222222",
         # Use the same font for $\it{...}$ so species names can be italic inside the legend.
         "mathtext.fontset": "custom", "mathtext.rm": family, "mathtext.it": f"{family}:italic",
     })
     return family
+
+
+# No creation date in PDF/SVG files and a fixed salt for SVG element ids (svg.hashsalt above), so the
+# same data always gives byte-identical figure files and a rerun shows no spurious changes.
+_NO_DATE = {"pdf": {"CreationDate": None}, "svg": {"Date": None}}
+
+
+def save(fig, path: str | Path, **kw) -> None:
+    """``fig.savefig`` without timestamps, so outputs are reproducible byte for byte."""
+    ext = Path(path).suffix.lstrip(".").lower()
+    fig.savefig(path, metadata=_NO_DATE.get(ext), **kw)
 
 
 def _italic(text: str) -> str:
@@ -135,7 +146,7 @@ def make_figure(chrom_table, genes, bacterium, bacterium_short: str, out_prefix:
     fig.subplots_adjust(left=0.07, right=0.99, bottom=0.11, top=0.84)
 
     for ext in ("pdf", "svg", "png"):
-        fig.savefig(out_prefix.with_suffix(f".{ext}"))
+        save(fig, out_prefix.with_suffix(f".{ext}"))
     fig.savefig(out_prefix.with_suffix(".tiff"), pil_kwargs={"compression": "tiff_lzw"})
     plt.close(fig)
 

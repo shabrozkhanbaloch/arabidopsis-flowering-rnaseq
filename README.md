@@ -102,6 +102,7 @@ All outputs land in `results/`; the figures in `results/figures/`. Settings, out
 - **One command**: Snakemake reruns only what changed, including steps whose code changed.
 - **Tested**: unit tests on tiny example files; cross-checks against standard tools in every run.
 - **Logged**: tool versions and file checksums in `results/run_info.txt`; fixed random seeds.
+- **Byte-identical reruns**: figures carry no timestamps, so rerunning on the same data gives the same files.
 
 ## More
 

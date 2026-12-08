@@ -35,8 +35,11 @@ def _diverging():
 
 
 def _save(fig, out_dir: Path, name: str, source=None):
+    """Write PDF, SVG and PNG (no timestamps, see arabi.figure.save) and the plotted numbers as TSV."""
+    from arabi.figure import save
+
     for ext in ("pdf", "svg", "png"):
-        fig.savefig(out_dir / f"{name}.{ext}")
+        save(fig, out_dir / f"{name}.{ext}")
     if source is not None:
         source.to_csv(out_dir / f"{name}_source_data.tsv", sep="\t", index=False)
     import matplotlib.pyplot as plt
