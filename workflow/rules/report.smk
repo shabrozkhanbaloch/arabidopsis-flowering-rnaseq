@@ -80,7 +80,11 @@ rule run_info:
         {{
           echo "date_utc:        $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           echo "host:            $(uname -srm)"
-          echo "git_commit:      $(git describe --always --dirty --exclude '*' 2>/dev/null || echo 'not a git repository')"
+          # Commit of the code; "-dirty" if code or settings differ from it (results/ is ignored: the run rewrites it).
+          if c=$(git rev-parse --short HEAD 2>/dev/null); then
+            git diff --quiet HEAD -- . ':(exclude)results' ':(exclude)logs' || c="$c-dirty"
+          else c="not a git repository"; fi
+          echo "git_commit:      $c"
           echo "ensembl_release: {params.release}"
           echo
           echo "## downloads (verified)"
