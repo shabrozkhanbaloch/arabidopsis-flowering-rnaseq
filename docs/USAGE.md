@@ -98,7 +98,7 @@ workflow/envs/          pinned tool environments for the RNA-seq and genotype st
 workflow/scripts/       the original slide commands; deseq2.R, sensitivity.R, gsea.R
 src/arabi/              Python modules, one job each
 tests/                  self-tests with tiny example files and synthetic RNA-seq results
-docs/                   workflow diagram, methods, usage, paper comparison, course slides
+docs/                   workflow diagram, methods, usage, paper comparison, course notes
 ref/, resources/        downloaded data (created by the workflow)
 results/, logs/         outputs and logs (created by the workflow)
 PLAN.md                 task plan and checklist

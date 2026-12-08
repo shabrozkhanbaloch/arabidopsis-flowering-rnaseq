@@ -8,7 +8,8 @@ Status: implemented and run once end to end (2026-12-08). See [README.md](README
 
 ## 1. The task (from the course slides)
 
-Source images: `docs/course/arabidopsis_task.png`, `docs/course/arabidopsis_commands.png`, `docs/course/genome_arabidopsis.png`.
+The task came from a bioinformatics course exercise ("First Linux look at the TAIR10 genome"); it is summarised
+here in our own words.
 
 1. Create the conda environment (`00_install.sh`).
 2. Download the TAIR10 genome and GFF3 from Ensembl Plants (`01_download_reference.sh`).

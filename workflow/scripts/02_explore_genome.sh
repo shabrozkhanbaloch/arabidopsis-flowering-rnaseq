@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The commands from the course slide "First Linux look at the TAIR10 genome",
-# unchanged, so their output can be compared with the workflow's results.
+# The commands from the course slide "First Linux look at the TAIR10 genome" (credit: the course
+# authors), unchanged, so their output can be compared with the workflow's results.
 #
 # NOTE: command 4 counts ALL genes per chromosome (any biotype), not only
 # protein-coding ones; the workflow's gene_counts rule fixes this.

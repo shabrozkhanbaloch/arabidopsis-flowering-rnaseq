@@ -1,6 +1,18 @@
 # Notes on the course task
 
-The genome stage started from a course exercise; the task slides are in [course/](course/). Back to the [README](../README.md).
+The genome stage started from a bioinformatics course exercise, "First Linux look at the TAIR10 genome". Back to
+the [README](../README.md).
+
+## The course task, in short
+
+1. Set up a conda environment.
+2. Download the TAIR10 genome and gene annotation (GFF3) from Ensembl Plants.
+3. Make a table of every chromosome with its length and GC%, including the mitochondrion (Mt) and chloroplast (Pt).
+4. Count the protein-coding genes on each chromosome.
+5. Find gene AT5G10140 (*FLC*) and count the exons of its first transcript.
+
+Deliverable: the table, plus three sentences comparing nuclear, chloroplast and mitochondrial GC% with a bacterial
+genome. This project answers all five in `results/SUBMISSION.md` and then goes much further (the RNA-seq stages).
 
 ## Differences from the course slide commands
 

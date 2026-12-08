@@ -1,5 +1,6 @@
 # How FRIGIDA and winter control flowering genes in *Arabidopsis*
 
+[![tests](https://github.com/shabrozkhanbaloch/arabidopsis-flowering-rnaseq/actions/workflows/tests.yml/badge.svg)](https://github.com/shabrozkhanbaloch/arabidopsis-flowering-rnaseq/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A reproducible workflow that rebuilds a published plant RNA-seq analysis from the raw reads, with one command.
