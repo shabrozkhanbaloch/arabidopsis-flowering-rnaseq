@@ -137,7 +137,7 @@ shows, how to read it, and what it tells us, with the numbers filled in from the
 
 Figure standards (Nature artwork guidelines):
 
-- 183 mm wide (double column; Figure 8 single column, 89 mm), Arial at 5-8 pt, gene names in italics
+- 183 mm wide (double column; Figure 8 120 mm, Figure S2 89 mm), shown at the same scale on screen, Arial at 5-8 pt, gene names in italics
 - category labels (sample, group, chromosome names) at 45°; numeric axes horizontal
 - vector PDF and SVG with editable text, plus 600 dpi PNG
 - groups: Okabe-Ito colours validated for colour blindness, each group also with its own marker shape

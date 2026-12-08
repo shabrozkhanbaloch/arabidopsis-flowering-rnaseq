@@ -163,7 +163,7 @@ flowering gene known to respond to cold without FLC. So cold does more than undo
 
 ## Figure 8. What winter cold undoes
 
-![Figure 8](figure8_fri_vs_cold.png)
+<p align="center"><img src="figure8_fri_vs_cold.png" width="66%" alt="Figure 8"></p>
 
 Files: [PDF](figure8_fri_vs_cold.pdf) · [SVG](figure8_fri_vs_cold.svg) · [PNG](figure8_fri_vs_cold.png)
 
@@ -208,7 +208,7 @@ statistical method. This plot checks that no unexpected trend is hidden in the d
 
 ## Supplementary Figure S2. How noisy each gene is (dispersion)
 
-![Figure S2](figureS2_dispersion.png)
+<p align="center"><img src="figureS2_dispersion.png" width="49%" alt="Figure S2"></p>
 
 Files: [PDF](figureS2_dispersion.pdf) · [SVG](figureS2_dispersion.svg) · [PNG](figureS2_dispersion.png)
 

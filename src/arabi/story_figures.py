@@ -160,7 +160,10 @@ def fig8_fri_vs_cold(flc_dep, cfg, out_dir, n_labels: int = 12):
     x0, x1 = float(df["x"].min()) - pad, float(df["x"].max()) + pad
     y0, y1 = float(df["y"].min()) - pad, float(df["y"].max()) + pad
     # Figure height = axes height (fixed by the equal scales) + room for the legend above and labels below.
-    width, left, right = 89 * MM, 0.16, 0.96
+    # 120 mm (1.5 journal columns) so it shows at the same scale as the 183 mm figures without looking small;
+    # margins are fixed in mm so only the plotting area grows.
+    width = 120 * MM
+    left, right = 14 * MM / width, 1 - 4 * MM / width
     ax_h = width * (right - left) * (y1 - y0) / (x1 - x0)
     legend_h, bottom_h = 18 * MM, 17 * MM
     height = ax_h + legend_h + bottom_h

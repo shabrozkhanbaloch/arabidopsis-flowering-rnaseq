@@ -43,7 +43,7 @@ other flowering brakes (*FLM*, *MAF3*) and raises *AGL19*, changes that *FRI* al
 
 ### 2. What winter undoes is *FLC* and its targets, nothing else
 
-<p align="center"><img src="results/figures/figure8_fri_vs_cold.png" width="55%" alt="Effect of FRI against effect of cold for every gene"></p>
+<p align="center"><img src="results/figures/figure8_fri_vs_cold.png" width="66%" alt="Effect of FRI against effect of cold for every gene"></p>
 
 Each dot is a gene: left to right is the effect of *FRI*, bottom to top the effect of cold. Genes that winter
 puts back sit on the dashed diagonal. Of about 17,000 genes, only six do: *FLC* (bottom right) and five genes that

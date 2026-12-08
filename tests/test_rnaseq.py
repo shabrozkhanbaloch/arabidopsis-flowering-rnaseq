@@ -365,3 +365,17 @@ def test_fri_reset_comparison_and_wording():
     _, r, slope = compare_fri_reset({"f": fri, "v": gone}, "f", "v")
     assert abs(slope) < 0.1
     assert "removes most" in reset_sentence(r, slope)
+
+
+def test_same_scale_shows_narrow_figures_at_true_width(tmp_path):
+    """A 91.5 mm figure is shown at 50% of the page; a full 183 mm figure stays plain Markdown."""
+    from PIL import Image
+
+    from arabi.figure_docs import same_scale
+
+    dpi = 600
+    for name, mm in (("narrow.png", 91.5), ("wide.png", 183)):
+        Image.new("RGB", (round(mm / 25.4 * dpi), 10)).save(tmp_path / name, dpi=(dpi, dpi))
+    out = same_scale("![N](narrow.png)\n![W](wide.png)", tmp_path)
+    assert '<img src="narrow.png" width="50%" alt="N">' in out
+    assert "![W](wide.png)" in out

@@ -41,6 +41,35 @@ def _img(name: str, alt: str) -> str:
     return f"![{alt}]({name}.png)\n\nFiles: [PDF]({name}.pdf) · [SVG]({name}.svg) · [PNG]({name}.png)"
 
 
+# Every figure is drawn at a journal width (183 mm = two columns) with the same font sizes. To keep the text the
+# same size on screen, each figure is shown at (its width / 183 mm) of the page; see same_scale().
+FULL_WIDTH_MM = 183
+
+
+def same_scale(text: str, figures_dir: Path) -> str:
+    """Show narrower figures at their true scale: ``![alt](x.png)`` -> centred ``<img width="NN%">``.
+
+    Full-width figures are left as plain Markdown (100%).
+    """
+    import re
+
+    from PIL import Image
+
+    def repl(m):
+        alt, name = m.group(1), m.group(2)
+        png = figures_dir / name
+        if not png.exists():
+            return m.group(0)
+        with Image.open(png) as im:
+            width_mm = im.size[0] / im.info.get("dpi", (600, 600))[0] * 25.4
+        pct = round(100 * width_mm / FULL_WIDTH_MM)
+        if pct >= 98:
+            return m.group(0)
+        return f'<p align="center"><img src="{name}" width="{pct}%" alt="{alt}"></p>'
+
+    return re.sub(r"!\[([^\]]*)\]\(([\w.-]+\.png)\)", repl, text)
+
+
 def section_fig1(figures_dir: Path) -> str:
     legend = (figures_dir / "figure1_gc_and_genes_legend.md").read_text()
     plain = legend.split("## What the figure shows, in plain language", 1)[-1].strip()
@@ -522,4 +551,4 @@ def write_readme(cfg: dict, figures_dir: str | Path, results_dir: str | Path, ou
         if (results_dir / "rnaseq" / "pathways_report.txt").exists():
             parts += [section_s6(results_dir / "rnaseq" / "pathways_report.txt")]
         parts += [CAVEATS, REFERENCES]
-    Path(out).write_text("\n".join(parts))
+    Path(out).write_text(same_scale("\n".join(parts), figures_dir))
