@@ -39,6 +39,12 @@ resid <- vsd - t(X %*% solve(crossprod(X), crossprod(X, t(vsd))))   # genes x sa
 sv <- svd(scale(t(resid), center = TRUE, scale = FALSE))
 share <- sv$d^2 / sum(sv$d^2)
 W <- sv$u[, seq_len(k_max), drop = FALSE]
+# The sign of each factor is arbitrary and can differ between maths libraries. Fix it: the gene with the
+# largest loading on a factor always loads positively, so reported correlations never flip sign.
+for (j in seq_len(k_max)) {
+  v <- sv$v[, j]
+  W[, j] <- W[, j] * sign(v[which.max(abs(v))])
+}
 colnames(W) <- paste0("W", seq_len(k_max))
 write_tsv(data.frame(sample = colnames(dds0), W, check.names = FALSE), "factors.tsv")
 cat("share of residual variance per factor:", round(share[seq_len(k_max)], 3), "\n")

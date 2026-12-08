@@ -328,3 +328,40 @@ def test_diagram_drops_all_and_redundant_arrows():
     out = restyle(dot)
     assert "0 -> 1" in out and "1 -> 2" in out and "0 -> 2" not in out
     assert "all" not in out and "cluster_data" in out and "cluster_genome" in out
+
+
+def test_pathway_top_terms_and_flowering_flag():
+    """Only main, significant terms are listed, split by direction and sorted by adjusted P."""
+    import pandas as pd
+
+    from arabi.pathways import is_flowering, top_terms
+
+    df = pd.DataFrame({"go_id": ["GO:5", "GO:4", "GO:3", "GO:2", "GO:1", "GO:6"],
+                       "term": ["a", "b", "c", "d", "e", "f"], "NES": [2.0, 1.5, -2.0, -1.0, 3.0, 1.2],
+                       "pval": [0.002, 0.0001, 0.003, 0.4, 0.004, 0.001],
+                       "padj": [0.01, 0.001, 0.02, 0.5, 0.03, 0.01],
+                       "main": [True, True, True, True, False, True]})
+    up, down = top_terms(df, alpha=0.05)
+    assert list(up["term"]) == ["b", "f", "a"]     # e is not a main term; padj tie a/f broken by raw P
+    assert list(down["term"]) == ["c"]             # d is not significant
+    assert is_flowering("positive regulation of flower development")
+    assert is_flowering("negative regulation of reproductive process")
+    assert not is_flowering("translation")
+
+
+def test_fri_reset_comparison_and_wording():
+    """r and slope of the vernalised-vs-Col scores on the FRI scores; the conclusion follows the numbers."""
+    import pandas as pd
+
+    from arabi.pathways import compare_fri_reset, reset_sentence
+
+    ids = [f"GO:{i}" for i in range(5)]
+    fri = pd.DataFrame({"go_id": ids, "term": list("abcde"), "NES": [-2.0, -1.0, 0.0, 1.0, 2.0], "padj": 0.01})
+    same = fri.assign(NES=fri["NES"]).drop(columns="term")             # cold changed nothing
+    gone = fri.assign(NES=[0.1, -0.1, 0.0, 0.1, -0.1]).drop(columns="term")   # cold removed the difference
+    _, r, slope = compare_fri_reset({"f": fri, "v": same}, "f", "v")
+    assert abs(r - 1) < 1e-9 and abs(slope - 1) < 1e-9
+    assert "remains after cold" in reset_sentence(r, slope)
+    _, r, slope = compare_fri_reset({"f": fri, "v": gone}, "f", "v")
+    assert abs(slope) < 0.1
+    assert "removes most" in reset_sentence(r, slope)

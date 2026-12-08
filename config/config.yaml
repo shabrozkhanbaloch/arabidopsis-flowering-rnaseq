@@ -98,6 +98,10 @@ rnaseq:
   # and compare with the main results (key genes = pathway_genes above).
   sensitivity:
     max_factors: 3
+  # Ranked pathway analysis (GSEA on GO biological processes): gene-set size limits (tested genes).
+  pathways:
+    min_size: 15
+    max_size: 500
   # Gene sets used to explain the main axes of variation (PC1, PC2) in Supplementary Figure S4.
   # Score per plant = mean z-score of the set's genes (variance-stabilised expression).
   signatures:

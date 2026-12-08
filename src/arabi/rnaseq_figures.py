@@ -86,7 +86,11 @@ def pca(vst, n_top: int = 500):
 
     top = vst.loc[vst.var(axis=1).sort_values(ascending=False).index[:n_top]]
     x = (top.T - top.T.mean()).to_numpy()            # samples x genes, centred per gene
-    u, s, _ = np.linalg.svd(x, full_matrices=False)
+    u, s, vt = np.linalg.svd(x, full_matrices=False)
+    # The sign of each PC is arbitrary and can differ between maths libraries. Fix it: the gene with the
+    # largest loading on a PC always loads positively, so the figures and reported r values never flip.
+    flip = np.sign(vt[np.arange(len(vt)), np.abs(vt).argmax(axis=1)])
+    u, vt = u * flip, vt * flip[:, None]
     var = s ** 2 / np.sum(s ** 2) * 100
     scores = pd.DataFrame({"sample": top.columns, "PC1": u[:, 0] * s[0], "PC2": u[:, 1] * s[1]})
     return scores, var

@@ -211,7 +211,8 @@ def make_all(cfg: dict, deseq_dir, sens_dir, out_dir, fig_dir) -> None:
     pcs, var = pca(vst)
     pcs = pcs.set_index("sample")[["PC1", "PC2"]].join(coldata[["group", "block", "date"]])
     scores, used = signature_scores(vst, rna["signatures"])
-    axes = pcs[["PC1", "PC2"]].join(factors[["W1", "W2"]])
+    w_cols = [w for w in ("W1", "W2") if w in factors.columns]      # fewer if sensitivity.max_factors < 2
+    axes = pcs[["PC1", "PC2"]].join(factors[w_cols])
     corr = correlations(scores.loc[axes.index], axes)
 
     scores.round(3).reset_index(names="sample").to_csv(out_dir / "signature_scores.tsv", sep="\t", index=False)
@@ -226,9 +227,10 @@ def make_all(cfg: dict, deseq_dir, sens_dir, out_dir, fig_dir) -> None:
         sigs = "; ".join(f"{s} r = {corr.loc[s, pc]:.2f}" for s in best)
         lines.append(f"{pc} ({v:.0f}% of variation): share explained by group, day, block: {design}. "
                      f"Strongest gene sets: {sigs}.")
-    w1 = corr["W1"].abs().idxmax()
-    lines.append(f"Hidden factor W1 vs PC1: r = {np.corrcoef(axes['W1'], axes['PC1'])[0, 1]:.2f}; "
-                 f"strongest gene set: {w1} (r = {corr.loc[w1, 'W1']:.2f}).")
+    if "W1" in axes:
+        w1 = corr["W1"].abs().idxmax()
+        lines.append(f"Hidden factor W1 vs PC1: r = {np.corrcoef(axes['W1'], axes['PC1'])[0, 1]:.2f}; "
+                     f"strongest gene set: {w1} (r = {corr.loc[w1, 'W1']:.2f}).")
     for g, ids in used.items():
         missing = len(rna["signatures"][g]) - len(ids)
         if missing:
@@ -240,10 +242,13 @@ def make_all(cfg: dict, deseq_dir, sens_dir, out_dir, fig_dir) -> None:
                      f"(kept {r.kept_from_main}, lost {r.lost_from_main}, new {r.new}); "
                      f"fold-change agreement with main model rho = {r.lfc_spearman_vs_main:.2f}")
     names = rna["pathway_genes"]
+    # Stable = present in every model (main + each hidden-factor run), significant in all, same direction in all.
+    n_models = summary["hidden_factors"].nunique()
     stable = []
     for g, name in names.items():
         sub = key[(key["gene_id"] == g) & (key["contrast"] == rna["story"]["cold"])]
-        if len(sub) and (sub["padj_any_change"] < alpha).all():
+        if (len(sub) == n_models and (sub["padj_any_change"] < alpha).all()
+                and np.sign(sub["log2FC"]).nunique() == 1):
             stable.append(name)
     lines.append(f"Flowering genes changed by cold in every model: {', '.join(stable) or 'none'}.")
     (out_dir / "report.txt").write_text("\n".join(lines) + "\n")

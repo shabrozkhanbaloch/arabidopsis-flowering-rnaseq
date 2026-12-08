@@ -1,6 +1,5 @@
 # How FRIGIDA and winter control flowering genes in *Arabidopsis*
 
-[![tests](https://github.com/shabrozkhanbaloch/arabidopsis-flowering-rnaseq/actions/workflows/tests.yml/badge.svg)](https://github.com/shabrozkhanbaloch/arabidopsis-flowering-rnaseq/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A reproducible workflow that rebuilds a published plant RNA-seq analysis from the raw reads, with one command.
@@ -17,7 +16,7 @@ It is built to show what a complete, reproducible bioinformatics analysis looks 
 | --- | --- |
 | **Question** | How do *FRI* and winter cold control flowering genes? |
 | **Data** | 24 leaf RNA-seq samples, *Arabidopsis thaliana* ([PRJNA1010891](https://www.ncbi.nlm.nih.gov/bioproject/1010891)) |
-| **Tools** | Snakemake, fastp, salmon, DESeq2, minimap2, bcftools, Python |
+| **Tools** | Snakemake, fastp, salmon, DESeq2, fgsea, minimap2, bcftools, Python |
 | **Main finding** | Winter undoes the effect of *FRI* through *FLC* alone: 6 of about 17,000 genes follow this pattern |
 | **Reproduce** | `./install.sh && make run`, 2 to 3 hours on 16 cores |
 
@@ -50,6 +49,10 @@ Each dot is a gene: left to right is the effect of *FRI*, bottom to top the effe
 puts back sit on the dashed diagonal. Of about 17,000 genes, only six do: *FLC* (bottom right) and five genes that
 move the opposite way, including its known targets *FT*, *TSF* and *SOC1* (top left). Winter does not reset the
 leaf; it undoes *FRI*'s effect through *FLC*.
+
+A pathway test across all genes, told nothing about flowering, points the same way (Figure S6): among the
+processes that shift most after cold are the flowering brakes going down (*FLC*, *FLM*, *MAF2-4*) and the
+flowering accelerators going up (*FT*, *TSF*, *SOC1*).
 
 ### 3. The effect is clear in every single plant
 
@@ -100,6 +103,16 @@ cold. Most other strong hits in (a) and (c) lie in the stretch of DNA that Col-F
 </details>
 
 <details>
+<summary><b>Which biological processes shift</b> (pathway analysis)</summary>
+
+![Pathway analysis](results/figures/figureS6_pathways.png)
+
+(a) The main processes that shift after cold; flowering ones in bold. (b) Col-FRI and Col differ in hundreds of
+processes (more protein synthesis, less stress signalling in Col-FRI). After cold, 99% of them still shift the
+same way, so this difference is most likely not an *FLC* effect. See Limits.
+</details>
+
+<details>
 <summary><b>Which plants look alike</b> (PCA and sample distances)</summary>
 
 ![Sample similarity](results/figures/figure3_sample_similarity.png)
@@ -117,7 +130,7 @@ The five nuclear chromosomes are 36% G or C; the mitochondrion is higher (44.8%)
 (50.8%). The nuclear chromosomes carry 27,420 protein-coding genes; the mitochondrion and chloroplast about 100 each.
 </details>
 
-All figures (1-9, S1-S5) are explained in plain language in [results/figures/README.md](results/figures/README.md).
+All figures (1-9, S1-S6) are explained in plain language in [results/figures/README.md](results/figures/README.md).
 
 ## What the workflow does
 
@@ -128,7 +141,7 @@ All figures (1-9, S1-S5) are explained in plain language in [results/figures/REA
    cross-checked with standard tools.
 3. **RNA-seq** (stage 2): trim reads (fastp), count them per gene (salmon, tximport), test for changes (DESeq2).
 4. **Checks and story** (stage 3): genotype each plant from its reads (minimap2, bcftools), find the genes *FLC*
-   controls, test robustness, draw the figures.
+   controls, test robustness and pathways (fgsea), draw the figures.
 
 ## How to reproduce
 
@@ -140,7 +153,7 @@ git clone https://github.com/shabrozkhanbaloch/arabidopsis-flowering-rnaseq.git
 cd arabidopsis-flowering-rnaseq
 ./install.sh                  # one-time setup, pinned versions (10-20 min)
 conda activate arabidopsis
-make test                     # 32 self-tests, under a minute
+make test                     # 34 self-tests, under a minute
 make run CORES=16             # downloads the data and runs every step
 ```
 
@@ -154,9 +167,19 @@ few minutes. All outputs land in `results/`. Settings, outputs and troubleshooti
   pinned environment (`workflow/envs/*.pin.txt`).
 - **Verified data**: every download is checked against its published checksum and read count.
 - **One command**: Snakemake reruns only what changed, including steps whose code changed.
-- **Tested**: self-tests run on every push (badge above); cross-checks against standard tools in every run.
+- **Tested**: self-tests run on GitHub on every push; cross-checks against standard tools in every run.
 - **Byte-identical reruns**: fixed random seeds and no timestamps in figures, so the same data gives the same files.
 - **Logged**: tool versions and file checksums in `results/run_info.txt`.
+
+## Limits
+
+- **No vernalised Col group**, so the effect of cold is measured only in plants that carry *FRI*.
+- **The Col plants are not described in the paper.** They differ from Col-FRI in hundreds of processes that cold
+  leaves in place (Figure S6), so comparisons with Col carry that extra difference.
+- **One leaf per plant.** The paper's main question, how leaves formed before and after winter differ, needs
+  several leaves per plant and is not addressed here.
+- **Unstranded reads** cannot separate *FLC* from *COOLAIR*, the antisense message made from the same DNA.
+- **Association, not proof.** Cause and effect needs mutants, which are not in this data set.
 
 ## More
 

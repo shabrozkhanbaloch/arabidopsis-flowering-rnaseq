@@ -1,0 +1,13 @@
+# R / Bioconductor environment for the ranked pathway analysis (rule `gsea`).
+# DESeq2 reads the saved model; fgsea runs the test; org.At.tair.db and GO.db supply
+# the Arabidopsis GO annotation, so the gene sets are versioned with the software.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - r-base=4.5.3
+  - bioconductor-deseq2=1.50.2
+  - bioconductor-fgsea=1.36.2
+  - bioconductor-org.at.tair.db=3.22.0
+  - bioconductor-go.db=3.22.0

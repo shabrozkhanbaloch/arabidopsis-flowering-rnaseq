@@ -63,6 +63,8 @@ RULES = {
     "sensitivity": ("story", "do results hold with hidden factors removed?"),
     "story_figures": ("story", "Figures 7-9, S3"),
     "variation": ("story", "what drives PC1; Figures S4-S5"),
+    "gsea": ("story", "pathway test on GO processes (fgsea)"),
+    "pathway_report": ("story", "pathway summary, Figure S6"),
     "figures_readme": ("report", "every figure explained"),
 }
 
@@ -109,7 +111,7 @@ def restyle(dot: str) -> str:
     edges = transitive_reduction({(a, b) for a, b in edges if a in nodes and b in nodes})
 
     out = ['digraph workflow {',
-           '  graph [rankdir=LR, nodesep=0.18, ranksep=0.45, fontname="Helvetica", fontsize=12,'
+           '  graph [rankdir=TB, nodesep=0.20, ranksep=0.40, fontname="Helvetica", fontsize=12,'
            ' bgcolor="white", newrank=true];',
            '  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, color="#555555",'
            ' penwidth=0.6, margin="0.10,0.04"];',

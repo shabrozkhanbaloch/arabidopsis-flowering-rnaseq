@@ -285,9 +285,9 @@ mutants, e.g. *flc* nulls, which the paper used but are not in this data set).
 - [x] A3 introgression segment from SNPs: chr4 0.01-1.07 Mb, 735 marker sites (replaces the 1 Mb guess in the FLC-dependent set)
 - [x] A4 sensitivity: 1-3 residual hidden factors; all 40 cold genes and all 7 flowering genes kept, LFC rho >= 0.97 (Col_NV_10 exclusion settled by DNA, A2)
 - [x] A5 FLC-dependent gene set: FLC, FT, SOC1, TSF, AT5G10740, DIN10; AT5G01675 (lncRNA on FLC) classed separately
-- [ ] A6 ranked pathway analysis
+- [x] A6 ranked pathway analysis: fgsea on GO biological processes; cold shifts flowering brakes down (FLC, FLM, MAF2-4) and accelerators up (FT, TSF, SOC1). Curated sets (FLC ChIP targets, FLOR-ID) not added: they need third-party supplementary tables
 - [x] A7 PC1 explained: light-stress axis (anthocyanin r = -0.95, light harvesting r = 0.84), not treatment; PC2 = sampling day and senescence
 - [x] A8 benchmark: our cold test returns the paper's seven top genes (FLM, TSF, FLC, MAF3, SOC1, AGL19, FT) in our top eight
 - [x] Figures 7-9 and S3, with plain-language text and literature sources in results/figures/README.md
 - [x] Supplement for A7 (Figure S4) and A4 (Figure S5)
-- [ ] Supplement for A6 (enrichment)
+- [x] Supplement for A6 (Figure S6)

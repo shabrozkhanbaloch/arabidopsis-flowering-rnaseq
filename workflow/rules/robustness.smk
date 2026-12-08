@@ -32,6 +32,14 @@ rule variation:
         code=CODE,
         deseq=DESEQ,
         sens=SENS,
+        genes="results/rnaseq/genes.tsv",    # gene symbols for the report
+    params:
+        # Config values the script reads; listed so that changing them reruns this step.
+        alpha=RNA["alpha"],
+        signatures=RNA["signatures"],
+        pathway_genes=RNA["pathway_genes"],
+        story=RNA["story"],
+        contrasts=RNA["contrasts"],
     output:
         "results/rnaseq/variation/report.txt",
         "results/rnaseq/variation/signature_scores.tsv",

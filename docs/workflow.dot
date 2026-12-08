@@ -1,5 +1,5 @@
 digraph workflow {
-  graph [rankdir=LR, nodesep=0.18, ranksep=0.45, fontname="Helvetica", fontsize=12, bgcolor="white", newrank=true];
+  graph [rankdir=TB, nodesep=0.20, ranksep=0.40, fontname="Helvetica", fontsize=12, bgcolor="white", newrank=true];
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, color="#555555", penwidth=0.6, margin="0.10,0.04"];
   edge [color="#777777", arrowsize=0.6, penwidth=0.7];
   subgraph cluster_data { label=<<b>Download and verify</b>>; style="rounded,filled"; fillcolor="#FAFAFA"; color="#BBBBBB"; labeljust=l;
@@ -14,13 +14,13 @@ digraph workflow {
     6 [label=<<b>gene_counts</b><br/><font point-size="8">protein-coding genes</font>>, fillcolor="#FBE3CC"];
     7 [label=<<b>bacterium_stats</b><br/><font point-size="8">GC% of E. coli</font>>, fillcolor="#FBE3CC"];
     15 [label=<<b>faidx</b><br/><font point-size="8">index the genome</font>>, fillcolor="#FBE3CC"];
-    29 [label=<<b>gene_transcripts</b><br/><font point-size="8">FLC exons</font>>, fillcolor="#FBE3CC"];
-    30 [label=<<b>compare</b><br/><font point-size="8">GC% by compartment, submission</font>>, fillcolor="#FBE3CC"];
-    31 [label=<<b>crosscheck</b><br/><font point-size="8">compare with standard tools</font>>, fillcolor="#FBE3CC"];
-    32 [label=<<b>seqkit_gc</b><br/><font point-size="8">independent GC% check</font>>, fillcolor="#FBE3CC"];
-    33 [label=<<b>awk_gene_counts</b><br/><font point-size="8">independent gene count</font>>, fillcolor="#FBE3CC"];
-    34 [label=<<b>slide_commands</b><br/><font point-size="8">course commands, for comparison</font>>, fillcolor="#FBE3CC"];
-    35 [label=<<b>run_info</b><br/><font point-size="8">versions and checksums</font>>, fillcolor="#FBE3CC"];
+    31 [label=<<b>gene_transcripts</b><br/><font point-size="8">FLC exons</font>>, fillcolor="#FBE3CC"];
+    32 [label=<<b>compare</b><br/><font point-size="8">GC% by compartment, submission</font>>, fillcolor="#FBE3CC"];
+    33 [label=<<b>crosscheck</b><br/><font point-size="8">compare with standard tools</font>>, fillcolor="#FBE3CC"];
+    34 [label=<<b>seqkit_gc</b><br/><font point-size="8">independent GC% check</font>>, fillcolor="#FBE3CC"];
+    35 [label=<<b>awk_gene_counts</b><br/><font point-size="8">independent gene count</font>>, fillcolor="#FBE3CC"];
+    36 [label=<<b>slide_commands</b><br/><font point-size="8">course commands, for comparison</font>>, fillcolor="#FBE3CC"];
+    37 [label=<<b>run_info</b><br/><font point-size="8">versions and checksums</font>>, fillcolor="#FBE3CC"];
   }
   subgraph cluster_rnaseq { label=<<b>Stage 2: RNA-seq</b>>; style="rounded,filled"; fillcolor="#FAFAFA"; color="#BBBBBB"; labeljust=l;
     8 [label=<<b>multiqc</b><br/><font point-size="8">QC report for all samples</font>>, fillcolor="#CCECE3"];
@@ -43,29 +43,31 @@ digraph workflow {
     26 [label=<<b>story_figures</b><br/><font point-size="8">Figures 7-9, S3</font>>, fillcolor="#E4DDF0"];
     27 [label=<<b>variation</b><br/><font point-size="8">what drives PC1; Figures S4-S5</font>>, fillcolor="#E4DDF0"];
     28 [label=<<b>sensitivity</b><br/><font point-size="8">do results hold with hidden factors removed?</font>>, fillcolor="#E4DDF0"];
+    29 [label=<<b>pathway_report</b><br/><font point-size="8">pathway summary, Figure S6</font>>, fillcolor="#E4DDF0"];
+    30 [label=<<b>gsea</b><br/><font point-size="8">pathway test on GO processes (fgsea)</font>>, fillcolor="#E4DDF0"];
   }
   subgraph cluster_report { label=<<b>Report</b>>; style="rounded,filled"; fillcolor="#FAFAFA"; color="#BBBBBB"; labeljust=l;
     1 [label=<<b>figures_readme</b><br/><font point-size="8">every figure explained</font>>, fillcolor="#EEEEEE"];
   }
   2 -> 1
   3 -> 2
-  3 -> 30
-  3 -> 31
+  3 -> 32
+  3 -> 33
   4 -> 3
   4 -> 6
   4 -> 7
   4 -> 15
   4 -> 24
-  4 -> 29
-  4 -> 32
-  4 -> 33
+  4 -> 31
+  4 -> 34
+  4 -> 35
   5 -> 4
   5 -> 19
   6 -> 2
-  6 -> 30
-  6 -> 31
+  6 -> 32
+  6 -> 33
   7 -> 2
-  7 -> 30
+  7 -> 32
   8 -> 1
   9 -> 12
   10 -> 9
@@ -78,14 +80,15 @@ digraph workflow {
   14 -> 13
   15 -> 14
   15 -> 22
-  15 -> 31
-  15 -> 34
+  15 -> 33
+  15 -> 36
   16 -> 20
   17 -> 1
   18 -> 17
   18 -> 20
   18 -> 25
   18 -> 28
+  18 -> 30
   19 -> 18
   19 -> 21
   20 -> 1
@@ -97,8 +100,10 @@ digraph workflow {
   26 -> 1
   27 -> 1
   28 -> 27
-  29 -> 30
-  31 -> 35
-  32 -> 31
-  33 -> 31
+  29 -> 1
+  30 -> 29
+  31 -> 32
+  33 -> 37
+  34 -> 33
+  35 -> 33
 }

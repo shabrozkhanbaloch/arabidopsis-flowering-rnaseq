@@ -205,6 +205,13 @@ def cmd_variation(a):
     variation.make_all(_yaml(a.config), a.deseq_dir, a.sensitivity_dir, a.out_dir, a.fig_dir)
 
 
+def cmd_pathways(a):
+    """Ranked pathway analysis report and Supplementary Figure S6 (A6)."""
+    from arabi import pathways
+
+    pathways.make_all(_yaml(a.config), a.pathways_dir, a.out, a.fig_dir)
+
+
 def cmd_diagram(a):
     from arabi.diagram import render
 
@@ -311,6 +318,11 @@ def build_parser() -> argparse.ArgumentParser:
     for opt in ("config", "deseq-dir", "sensitivity-dir", "out-dir", "fig-dir"):
         s.add_argument(f"--{opt}", required=True)
     s.set_defaults(func=cmd_variation)
+
+    s = sub.add_parser("pathways", help="pathway (GSEA) report and Figure S6")
+    for opt in ("config", "pathways-dir", "out", "fig-dir"):
+        s.add_argument(f"--{opt}", required=True)
+    s.set_defaults(func=cmd_pathways)
 
     s = sub.add_parser("diagram", help="styled workflow diagram from `snakemake --rulegraph` (stdin)")
     s.add_argument("--out", required=True, help="output prefix, e.g. docs/workflow")

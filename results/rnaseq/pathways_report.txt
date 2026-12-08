@@ -1,0 +1,20 @@
+Ranked pathway analysis: GO biological processes, fgsea, FDR < 0.05.
+
+Col-FRI vs Col (not vernalised): 539 of 1581 processes shift (105 up, 434 down; 151 after removing overlaps).
+  top up:   translation; ribosome biogenesis; rRNA metabolic process
+  top down: phosphorylation; protein phosphorylation; growth
+Vernalised vs not vernalised Col-FRI: 50 of 1581 processes shift (26 up, 24 down; 22 after removing overlaps).
+  top up:   cell wall organization or biogenesis; plant-type secondary cell wall biogenesis; translation
+  top down: ubiquitin-dependent protein catabolic process; response to water deprivation; negative regulation of reproductive process
+Vernalised Col-FRI vs Col: 610 of 1581 processes shift (181 up, 429 down; 139 after removing overlaps).
+  top up:   translation; ribosome biogenesis; electron transport chain
+  top down: response to acid chemical; regulation of signal transduction; response to abscisic acid
+
+Flowering-related processes changed by cold, with the genes that drive them:
+  negative regulation of reproductive process (NES -2.21, FDR 2.0e-04): MAF1, FLC, MAF3, HAI2, CGA1, MAF4, AGL31
+  negative regulation of flower development (NES -2.25, FDR 2.4e-04): MAF1, FLC, MAF3, CGA1, MAF4, AGL31
+  positive regulation of flower development (NES +2.18, FDR 2.0e-03): FT, TSF, AGL20, ENP
+  positive regulation of reproductive process (NES +2.09, FDR 4.1e-03): FT, TSF, AGL20, ENP
+
+Col-FRI vs Col before and after cold shift largely the same processes (r = 0.83, slope = 0.88 across all processes), so most of the broad difference from Col remains after cold.
+Of the 539 processes that differ before cold, 531 (99%) still shift the same way after cold.

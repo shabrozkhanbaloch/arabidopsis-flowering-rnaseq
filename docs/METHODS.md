@@ -88,6 +88,7 @@ It is a Col-FRI plant, so it is left out of the statistics (`exclude_samples: [C
 | Story figures | Python | Figure 7 pathway map with measured changes; Figure 8 FRI effect vs cold effect; Figure 9 FLC vs FT and SOC1 per plant |
 | Main variation | Python | Score each plant on gene sets with a known job (red pigment, light harvesting, clock, leaf ageing) and see which ones PC1 and PC2 follow (Figure S4) |
 | Sensitivity | DESeq2 | Estimate unrecorded variation from the residuals (as in RUVr) and refit with 1-3 hidden factors; compare with the main results (Figure S5) |
+| Pathways | fgsea | Rank every tested gene by its DESeq2 statistic and test GO biological processes (15-500 genes, child terms included, from org.At.tair.db 3.22.0) for genes bunched at either end; overlapping terms collapsed (Figure S6) |
 
 **What we found.**
 
@@ -100,8 +101,8 @@ It is a Col-FRI plant, so it is left out of the statistics (`exclude_samples: [C
   flowering gene that cold switches on without FLC.
 - Across plants, more FLC goes with less FT (Spearman ρ = -0.44) and less SOC1 (ρ = -0.57).
 - The largest difference between plants (PC1, 33%) is not the treatment. It follows a light-stress axis: red pigment
-  (anthocyanin) genes at one end (r = -0.95), light-harvesting genes at the other (r = 0.84). Its extremes are Col
-  plants. PC2 (21%) follows the sampling day and leaf ageing.
+  (anthocyanin) genes at one end, light-harvesting genes at the other (correlation with PC1 of 0.95 and 0.84 in
+  size). The three plants at each end are all Col. PC2 (21%) follows the sampling day and leaf ageing.
 - The conclusions hold when that variation is removed. With 1-3 hidden factors in the model, all 40 cold-responsive
   genes stay significant, and so do all seven flowering genes. Fold changes agree with the main analysis (rank
   correlation 0.97 or more). The main analysis keeps no hidden factors, because factors estimated from the same 23
@@ -111,7 +112,6 @@ The comparison with the published paper is in [PAPER_COMPARISON.md](PAPER_COMPAR
 
 **Still open** (see [PLAN.md](../PLAN.md), section 16):
 
-- pathway tests on all genes;
 - what the block (isolate prefix) means, and how the 12 Col plants were grown (not in the paper).
 
 ## Figures
@@ -161,6 +161,7 @@ Figure standards (Nature artwork guidelines):
 - Tools: Snakemake (Mölder et al. 2021, *F1000Research*), SAMtools (Danecek et al. 2021, *GigaScience*),
   SeqKit (Shen et al. 2016, *PLoS ONE*), fastp (Chen et al. 2018, *Bioinformatics*), salmon (Patro et al. 2017,
   *Nature Methods*), tximport (Soneson et al. 2015, *F1000Research*), DESeq2 (Love et al. 2014, *Genome Biology*), RUVr residual factors (Risso et al. 2014, *Nature Biotechnology*, doi:10.1038/nbt.2931),
+  fgsea (Korotkevich et al., *bioRxiv*, doi:10.1101/060012) with GO annotation from Bioconductor's org.At.tair.db,
   apeglm (Zhu et al. 2019, *Bioinformatics*), MultiQC (Ewels et al. 2016, *Bioinformatics*),
   minimap2 (Li 2018, *Bioinformatics*), BCFtools (Danecek et al. 2021, *GigaScience*)
 - Biology behind Figure 7: see the source list at the end of [results/figures/README.md](../results/figures/README.md)

@@ -48,6 +48,7 @@ simplest). Everything else is installed by `install.sh`.
 | `results/figures/figureS4*`, `figureS5*` | What the largest differences between plants follow; do results hold with hidden factors removed |
 | `results/rnaseq/variation/report.txt` | Plain-text summary of both checks |
 | `results/rnaseq/sensitivity/summary.tsv` | Genes kept, lost and gained when 1-3 hidden factors are added |
+| `results/rnaseq/pathways_report.txt`, `pathways/<comparison>.tsv` | Pathway analysis: processes that shift in each comparison, with the genes that drive them |
 
 ## Key terms
 

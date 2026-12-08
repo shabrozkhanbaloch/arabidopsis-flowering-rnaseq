@@ -36,6 +36,7 @@ if config["rnaseq"]["enabled"]:
     include: "rules/rnaseq.smk"
     include: "rules/genotype.smk"
     include: "rules/robustness.smk"
+    include: "rules/pathways.smk"
     RNASEQ_TARGETS = [
         "results/rnaseq/multiqc/multiqc_report.html",
         "results/rnaseq/qc/sample_qc.tsv",
@@ -46,6 +47,7 @@ if config["rnaseq"]["enabled"]:
         "results/rnaseq/flc_dependent_genes.tsv",
         "results/figures/figure7_flowering_pathway.pdf",
         "results/rnaseq/variation/report.txt",
+        "results/rnaseq/pathways_report.txt",
     ]
 
 

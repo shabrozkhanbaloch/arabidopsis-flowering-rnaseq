@@ -251,9 +251,9 @@ Panel **c** gives the correlation of every score with PC1, PC2 and the two hidde
 (near +1 or -1) are strong links; pale cells mean no link.
 
 **What it tells us.** PC1 (33% of variation): share explained by group, day, block: group 7%, date 1%, block 2%. Strongest gene sets: Anthocyanin (red pigment) r = -0.95; Light harvesting r = 0.84. PC2 (21% of variation): share explained by group, day, block: group 8%, date 51%, block 0%. Strongest gene sets: Senescence r = 0.85; Evening clock r = 0.38. Hidden factor W1 vs PC1: r = 0.93; strongest gene set: Anthocyanin (red pigment) (r = -0.93). PC1 is a light-stress axis: plants at one end make more red pigment and light-protection
-proteins and less of the light-harvesting machinery. It barely follows the treatment groups, and its extremes are
-Col plants, so it most likely reflects where each plant stood under the lights or how it was handled at harvest,
-which the public records do not say. PC2 follows the sampling day and leaf ageing.
+proteins and less of the light-harvesting machinery. It barely follows the treatment groups, so it most likely
+reflects where each plant stood under the lights or how it was handled at harvest, which the public records do
+not say. PC2 follows the sampling day and leaf ageing.
 
 ## Supplementary Figure S5. Do the results hold when hidden variation is removed?
 
@@ -268,14 +268,42 @@ the filled part was also called by the main analysis (0 factors). Panel **b** sh
 flowering gene in every run; × marks a change that is not significant.
 
 **How to read it.** If the conclusions are sound, the filled bars stay about as tall as the main-analysis bar and the
-colours in **b** stay the same across each block of four columns.
+colours in **b** stay the same across each block of 4 columns.
 
-**What it tells us.** For the cold effect, all 40 genes from the main analysis stay
-significant in every run. Across all comparisons at most 16 genes drop out, and the fold changes agree closely
+**What it tells us.** For the cold effect, all 40 genes from the main analysis stay significant in every run. Across all comparisons at most 16 genes drop out, and the fold changes agree closely
 with the main analysis (rank correlation at least 0.97). Flowering genes changed by cold in every model: FLC, FLM/MAF1, MAF3, FT, TSF, SOC1, AGL19. Adding factors also adds many new
 genes (45 with one factor for the cold effect). Part of that gain is real, because noise is
-removed, but factors estimated from the same 23 plants also make the test less cautious. The main analysis
+removed, but factors estimated from the same plants also make the test less cautious. The main analysis
 therefore stays without hidden factors; this run shows its conclusions do not depend on that choice.
+
+## Supplementary Figure S6. Which biological processes shift as a whole?
+
+![Figure S6](figureS6_pathways.png)
+
+Files: [PDF](figureS6_pathways.pdf) · [SVG](figureS6_pathways.svg) · [PNG](figureS6_pathways.png)
+
+**What it shows.** The gene-by-gene tests can miss a process in which many genes each change a little. Here every
+gene is ranked from "most up" to "most down", and each biological process (a group of genes with a shared job,
+from the Gene Ontology) is checked for its genes bunching at one end of the list. Panel **a** shows the main
+processes that shift after cold; flowering-related ones are in bold. Panel **b** compares, for every process, the
+shift between Col-FRI and Col before cold (left to right) with the shift after cold (bottom to top).
+
+**How to read it.** In **a**, bars to the right are processes whose genes go up after cold, bars to the left go down;
+longer bars mean stronger evidence that the process shifts (the score depends on how consistently its genes move,
+not only on how far). In **b**, a dot on the diagonal has the same score before and after cold; a slope of 1
+means cold changed nothing, a slope of 0 that it removed the difference.
+
+**What it tells us.** Col-FRI vs Col (not vernalised): 539 of 1581 processes shift (105 up, 434 down; 151 after removing overlaps). Vernalised vs not vernalised Col-FRI: 50 of 1581 processes shift (26 up, 24 down; 22 after removing overlaps). Vernalised Col-FRI vs Col: 610 of 1581 processes shift (181 up, 429 down; 139 after removing overlaps). Without being told which genes matter, the test finds the flowering switch
+among the processes changed by cold:
+- negative regulation of reproductive process (NES -2.21, FDR 2.0e-04): MAF1, FLC, MAF3, HAI2, CGA1, MAF4, AGL31
+- negative regulation of flower development (NES -2.25, FDR 2.4e-04): MAF1, FLC, MAF3, CGA1, MAF4, AGL31
+- positive regulation of flower development (NES +2.18, FDR 2.0e-03): FT, TSF, AGL20, ENP
+- positive regulation of reproductive process (NES +2.09, FDR 4.1e-03): FT, TSF, AGL20, ENP
+
+The brakes (*FLC* and the *MAF* genes) go down and the accelerators (*FT*, *TSF*, *SOC1*) go up. Col-FRI vs Col before and after cold shift largely the same processes (r = 0.83, slope = 0.88 across all processes), so most of the broad difference from Col remains after cold. Of the 539 processes that differ before cold, 531 (99%) still shift the same way after cold.
+Cold resets *FLC*, so a difference that cold leaves in place is most likely not caused by *FLC*. Possible causes,
+which this data cannot tell apart: the Col and Col-FRI seed stocks differ in other ways, or the Col plants were
+grown or sampled apart from the others (the paper does not describe them).
 
 ## Limits of this analysis
 
@@ -291,6 +319,9 @@ therefore stays without hidden factors; this run shows its conclusions do not de
   period, so their leaves may differ for reasons other than FLC.
 - The largest variation between plants (PC1) follows light stress, not treatment (Figure S4). It is not in
   the main model; Figure S5 shows the conclusions hold when it is removed.
+- Col and Col-FRI plants differ in hundreds of biological processes (protein synthesis up, stress signalling
+  down in Col-FRI), and cold leaves most of this in place (Figure S6), so it is most likely not an *FLC* effect.
+  It may come from the seed stocks or from the Col plants being grown apart; this data cannot tell. Comparisons with Col should be read with this in mind.
 - A gene that changes is associated with the treatment; this analysis alone does not prove cause.
 
 ## Sources for the links drawn in Figure 7

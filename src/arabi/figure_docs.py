@@ -381,9 +381,9 @@ Panel **c** gives the correlation of every score with PC1, PC2 and the two hidde
 (near +1 or -1) are strong links; pale cells mean no link.
 
 **What it tells us.** {pcs} PC1 is a light-stress axis: plants at one end make more red pigment and light-protection
-proteins and less of the light-harvesting machinery. It barely follows the treatment groups, and its extremes are
-Col plants, so it most likely reflects where each plant stood under the lights or how it was handled at harvest,
-which the public records do not say. PC2 follows the sampling day and leaf ageing.
+proteins and less of the light-harvesting machinery. It barely follows the treatment groups, so it most likely
+reflects where each plant stood under the lights or how it was handled at harvest, which the public records do
+not say. PC2 follows the sampling day and leaf ageing.
 """
 
 
@@ -394,7 +394,13 @@ def section_s5(sens_dir: Path, var_dir: Path, cold: str) -> str:
     summ = pd.read_csv(sens_dir / "summary.tsv", sep="\t")
     c = summ[summ["contrast"] == cold].set_index("hidden_factors")
     stable = [l for l in (var_dir / "report.txt").read_text().splitlines() if l.startswith("Flowering genes")]
+    ks = sorted(k for k in summ["hidden_factors"].unique() if k > 0)
+    runs = ", ".join(map(str, ks[:-1])) + f" and {ks[-1]}" if len(ks) > 1 else str(ks[0])
     lost = int(summ.loc[summ["hidden_factors"] > 0, "lost_from_main"].max())
+    lost_cold = int(c.loc[ks, "lost_from_main"].max())
+    n_cold = int(c.loc[0, "sig_any_change"])
+    kept = (f"all {n_cold} genes from the main analysis stay significant in every run" if lost_cold == 0 else
+            f"{n_cold - lost_cold} or more of the {n_cold} genes from the main analysis stay significant in every run")
     rho = summ.loc[summ["hidden_factors"] > 0, "lfc_spearman_vs_main"].min()
     return f"""## Supplementary Figure S5. Do the results hold when hidden variation is removed?
 
@@ -402,19 +408,50 @@ def section_s5(sens_dir: Path, var_dir: Path, cold: str) -> str:
 
 **What it shows.** Plants differ for reasons nobody recorded, like the light-stress axis in Figure S4. Such shared
 differences can be estimated from the data itself ("hidden factors") and added to the statistical model. The
-analysis was repeated with 1, 2 and 3 hidden factors. Panel **a** counts the genes called changed in each run;
+analysis was repeated with {runs} hidden factors. Panel **a** counts the genes called changed in each run;
 the filled part was also called by the main analysis (0 factors). Panel **b** shows the measured change of each
 flowering gene in every run; × marks a change that is not significant.
 
 **How to read it.** If the conclusions are sound, the filled bars stay about as tall as the main-analysis bar and the
-colours in **b** stay the same across each block of four columns.
+colours in **b** stay the same across each block of {len(ks) + 1} columns.
 
-**What it tells us.** For the cold effect, all {int(c.loc[0, "sig_any_change"])} genes from the main analysis stay
-significant in every run. Across all comparisons at most {lost} genes drop out, and the fold changes agree closely
+**What it tells us.** For the cold effect, {kept}. Across all comparisons at most {lost} genes drop out, and the fold changes agree closely
 with the main analysis (rank correlation at least {rho:.2f}). {" ".join(stable)} Adding factors also adds many new
 genes ({int(c.loc[1, "new"])} with one factor for the cold effect). Part of that gain is real, because noise is
-removed, but factors estimated from the same 23 plants also make the test less cautious. The main analysis
+removed, but factors estimated from the same plants also make the test less cautious. The main analysis
 therefore stays without hidden factors; this run shows its conclusions do not depend on that choice.
+"""
+
+
+def section_s6(report_path: Path) -> str:
+    """S6: pathway analysis (numbers from pathways_report.txt)."""
+    lines = report_path.read_text().splitlines()
+    counts = [l for l in lines if "processes shift" in l]
+    flower = [l.strip() for l in lines if l.startswith("  ") and "(NES" in l]
+    corr = [l for l in lines if l.startswith(("Col-FRI vs Col before", "Of the "))]
+    flw = "".join(f"\n- {l}" for l in flower) or "\n- none"
+    return f"""## Supplementary Figure S6. Which biological processes shift as a whole?
+
+{_img("figureS6_pathways", "Figure S6")}
+
+**What it shows.** The gene-by-gene tests can miss a process in which many genes each change a little. Here every
+gene is ranked from "most up" to "most down", and each biological process (a group of genes with a shared job,
+from the Gene Ontology) is checked for its genes bunching at one end of the list. Panel **a** shows the main
+processes that shift after cold; flowering-related ones are in bold. Panel **b** compares, for every process, the
+shift between Col-FRI and Col before cold (left to right) with the shift after cold (bottom to top).
+
+**How to read it.** In **a**, bars to the right are processes whose genes go up after cold, bars to the left go down;
+longer bars mean stronger evidence that the process shifts (the score depends on how consistently its genes move,
+not only on how far). In **b**, a dot on the diagonal has the same score before and after cold; a slope of 1
+means cold changed nothing, a slope of 0 that it removed the difference.
+
+**What it tells us.** {" ".join(counts)} Without being told which genes matter, the test finds the flowering switch
+among the processes changed by cold:{flw}
+
+The brakes (*FLC* and the *MAF* genes) go down and the accelerators (*FT*, *TSF*, *SOC1*) go up. {" ".join(corr)}
+Cold resets *FLC*, so a difference that cold leaves in place is most likely not caused by *FLC*. Possible causes,
+which this data cannot tell apart: the Col and Col-FRI seed stocks differ in other ways, or the Col plants were
+grown or sampled apart from the others (the paper does not describe them).
 """
 
 
@@ -432,6 +469,9 @@ CAVEATS = """## Limits of this analysis
   period, so their leaves may differ for reasons other than FLC.
 - The largest variation between plants (PC1) follows light stress, not treatment (Figure S4). It is not in
   the main model; Figure S5 shows the conclusions hold when it is removed.
+- Col and Col-FRI plants differ in hundreds of biological processes (protein synthesis up, stress signalling
+  down in Col-FRI), and cold leaves most of this in place (Figure S6), so it is most likely not an *FLC* effect.
+  It may come from the seed stocks or from the Col plants being grown apart; this data cannot tell. Comparisons with Col should be read with this in mind.
 - A gene that changes is associated with the treatment; this analysis alone does not prove cause.
 """
 
@@ -479,5 +519,7 @@ def write_readme(cfg: dict, figures_dir: str | Path, results_dir: str | Path, ou
         if (var_dir / "report.txt").exists():
             parts += [section_s4(var_dir),
                       section_s5(results_dir / "rnaseq" / "sensitivity", var_dir, rna["story"]["cold"])]
+        if (results_dir / "rnaseq" / "pathways_report.txt").exists():
+            parts += [section_s6(results_dir / "rnaseq" / "pathways_report.txt")]
         parts += [CAVEATS, REFERENCES]
     Path(out).write_text("\n".join(parts))
