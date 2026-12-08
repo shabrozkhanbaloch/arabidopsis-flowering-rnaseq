@@ -154,10 +154,20 @@ def fig8_fri_vs_cold(flc_dep, cfg, out_dir, n_labels: int = 12):
     seg = df[df["class"] == "segment"]
     loc = df[df["class"] == "FLC locus"]
 
-    fig, ax = plt.subplots(figsize=(89 * MM, 92 * MM))
-    fig.subplots_adjust(left=0.16, right=0.96, bottom=0.14, top=0.80)
-    lim = float(np.ceil(np.nanmax(np.abs(df[["x", "y"]].to_numpy())) + 0.5))
-    ax.plot([-lim, lim], [lim, -lim], color="#999999", linewidth=0.5, linestyle=(0, (3, 2)), zorder=1)
+    # Axis limits follow the data (with a margin) instead of a symmetric square, so no space is wasted on
+    # the two empty quadrants. Equal scales on both axes keep the diagonal at 45 degrees.
+    pad = 0.8
+    x0, x1 = float(df["x"].min()) - pad, float(df["x"].max()) + pad
+    y0, y1 = float(df["y"].min()) - pad, float(df["y"].max()) + pad
+    # Figure height = axes height (fixed by the equal scales) + room for the legend above and labels below.
+    width, left, right = 89 * MM, 0.16, 0.96
+    ax_h = width * (right - left) * (y1 - y0) / (x1 - x0)
+    legend_h, bottom_h = 18 * MM, 17 * MM
+    height = ax_h + legend_h + bottom_h
+    fig, ax = plt.subplots(figsize=(width, height))
+    fig.subplots_adjust(left=left, right=right, bottom=bottom_h / height, top=1 - legend_h / height)
+    lo, hi = min(x0, -y1), max(x1, -y0)
+    ax.plot([lo, hi], [-lo, -hi], color="#999999", linewidth=0.5, linestyle=(0, (3, 2)), zorder=1)
     ax.axhline(0, color="#DDDDDD", linewidth=0.4, zorder=0)
     ax.axvline(0, color="#DDDDDD", linewidth=0.4, zorder=0)
     ax.scatter(df["x"], df["y"], s=2, c=NS_GREY, linewidths=0, rasterized=True, zorder=2)
@@ -166,30 +176,38 @@ def fig8_fri_vs_cold(flc_dep, cfg, out_dir, n_labels: int = 12):
     ax.scatter(seg["x"], seg["y"], s=10, facecolors="white", edgecolors="#222222", linewidths=0.5, zorder=3)
     ax.scatter(loc["x"], loc["y"], s=12, marker="D", facecolors="white", edgecolors=[up_c], linewidths=0.7,
                zorder=4)
-    ax.set_xlim(-lim, lim)
-    ax.set_ylim(-lim, lim)
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
     ax.set_aspect("equal")
     ax.set_xlabel(r"Effect of FRI, log$_2$ fold change" + "\n(Col-FRI vs Col)")
     ax.set_ylabel(r"Effect of cold, log$_2$ fold change" + "\n(vernalised vs not, Col-FRI)")
-    ax.text(lim * 0.95, -lim * 0.95, "up with FRI,\ndown after cold", ha="right", va="bottom", fontsize=5,
-            color="#555555")
-    ax.text(-lim * 0.95, lim * 0.95, "down with FRI,\nup after cold", ha="left", va="top", fontsize=5,
+    ax.text(x0 + 0.3, y1 - 0.3, "down with FRI,\nup after cold", ha="left", va="top", fontsize=5, color="#555555")
+    ax.text(x1 - 0.3, -0.3, "up with FRI,\ndown after cold", ha="right", va="top", fontsize=5,
             color="#555555")
 
-    # Name the pathway genes plus the strongest reversed genes, offset so names do not overlap.
+    # Name the pathway genes plus the strongest reversed genes. Labels of each quadrant sit in one column,
+    # stacked in the same order as their points, so the leader lines never cross.
     named = set(cfg["pathway_genes"])
     lab = df[df["class"] != ""].nsmallest(n_labels, "padj_any_change_fri")
     lab = pd.concat([lab, df[df["gene_id"].isin(named) & (df["class"] != "")]]).drop_duplicates("gene_id")
-    placed: list[tuple[float, float]] = []
-    for r in lab.sort_values("y", ascending=False).itertuples():
-        tx, ty = r.x - lim * 0.05, r.y          # labels to the left: away from the central grey cloud
-        while any(abs(ty - py) < lim * 0.07 and abs(tx - px) < lim * 0.5 for px, py in placed):
-            ty -= lim * 0.07
-        placed.append((tx, ty))
-        sym = cfg["pathway_genes"].get(r.gene_id, r.gene_symbol)
-        ax.annotate(_italic(sym) if sym != r.gene_id else sym, (r.x, r.y), xytext=(tx, ty), fontsize=4.8,
-                    ha="right", va="center",
-                    arrowprops=dict(arrowstyle="-", linewidth=0.3, color="#666666", shrinkA=0, shrinkB=1.5))
+    gap = (y1 - y0) * 0.055                     # minimum vertical distance between two labels
+    for side in (lab[lab["x"] < 0], lab[lab["x"] >= 0]):
+        if side.empty:
+            continue
+        # Label column left of the leftmost point. Right-hand points sit next to the diagonal, so their
+        # labels move further left, into the empty lower-left quadrant.
+        if side["x"].max() < 0:   # upper left: also keep the labels clear of the diagonal (y = -x)
+            col_x = min(float(side["x"].min()) - 1.2, -float(side["y"].max()) - 0.4)
+        else:
+            col_x = float(side["x"].min()) - 3.0
+        last = np.inf
+        for r in side.sort_values("y", ascending=False).itertuples():
+            ty = min(r.y, last - gap)
+            last = ty
+            sym = cfg["pathway_genes"].get(r.gene_id, r.gene_symbol)
+            ax.annotate(_italic(sym) if sym != r.gene_id else sym, (r.x, r.y), xytext=(col_x, ty), fontsize=4.8,
+                        ha="right", va="center",
+                        arrowprops=dict(arrowstyle="-", linewidth=0.3, color="#666666", shrinkA=1, shrinkB=1.5))
     handles = [Line2D([], [], marker="o", linestyle="", markersize=4, markerfacecolor=up_c, markeredgewidth=0,
                       label=f"Follow FLC: up with FRI, down after cold ({len(fol)})"),
                Line2D([], [], marker="o", linestyle="", markersize=4, markerfacecolor=down_c, markeredgewidth=0,
@@ -201,7 +219,7 @@ def fig8_fri_vs_cold(flc_dep, cfg, out_dir, n_labels: int = 12):
                       markeredgecolor=up_c, markeredgewidth=0.7,
                       label=f"Other transcript from the FLC gene itself ({len(loc)})"),
                Line2D([], [], marker="o", linestyle="", markersize=3, markerfacecolor=NS_GREY, markeredgewidth=0,
-                      label="All other genes")]
+                      label="All other genes (uncertain changes are pulled to 0, hence the cross)")]
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.02, 0.995), frameon=False, fontsize=5)
     cols = ["gene_id", "gene_symbol", "x", "y", "class", "pattern", "padj_any_change_fri", "padj_any_change_cold"]
     _save(fig, out_dir, "figure8_fri_vs_cold",

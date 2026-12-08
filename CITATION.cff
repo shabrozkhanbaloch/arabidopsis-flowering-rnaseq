@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this workflow, please cite it as below, and cite the original study for the data."
+title: "How FRIGIDA and winter control flowering genes in Arabidopsis: a reproducible RNA-seq workflow"
+authors:
+  - family-names: "Baloch"
+    given-names: "Shabroz Khan"
+version: 1.0.0
+date-released: 2026-12-08
+license: MIT
+repository-code: "https://github.com/shabrozkhanbaloch/arabidopsis-flowering-rnaseq"
+keywords: [Arabidopsis, RNA-seq, vernalisation, FLC, FRIGIDA, Snakemake, reproducibility]
+references:
+  - type: article
+    title: "Exploring the molecular regulation of vernalization-induced flowering synchrony in Arabidopsis"
+    authors:
+      - family-names: "Huang"
+        given-names: "Po-Kai"
+      - family-names: "Schmitt"
+        given-names: "Johanna"
+      - family-names: "Runcie"
+        given-names: "Daniel E."
+    journal: "New Phytologist"
+    volume: 242
+    start: 947
+    end: 959
+    year: 2024
+    doi: "10.1111/nph.19680"

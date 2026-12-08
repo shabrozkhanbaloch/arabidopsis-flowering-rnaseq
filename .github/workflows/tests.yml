@@ -1,0 +1,24 @@
+# Runs the self-tests on every push and pull request, in the same pinned
+# environment that install.sh creates (environment.yml).
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}   # login shell, so the conda environment is active
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: environment.yml
+          cache-environment: true
+      - name: Self-tests
+        run: python -m pytest -q
+      - name: Workflow is valid (dry run, no data needed)
+        run: snakemake -n > /dev/null

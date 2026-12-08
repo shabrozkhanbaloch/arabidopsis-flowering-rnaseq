@@ -2,7 +2,8 @@
 [project]
 name = "arabi"
 version = "1.0.0"
-description = "First look at the Arabidopsis thaliana TAIR10 genome: GC%, gene counts, FLC exons"
+license = "MIT"
+description = "Reproducible Arabidopsis workflow: TAIR10 genome basics and FRI/vernalisation RNA-seq"
 requires-python = ">=3.10"
 dependencies = ["pandas", "matplotlib", "pyyaml"]
 

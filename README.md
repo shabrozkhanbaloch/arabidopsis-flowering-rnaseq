@@ -1,18 +1,36 @@
 # How FRIGIDA and winter control flowering genes in *Arabidopsis*
 
-A reproducible workflow that takes public RNA-seq data, measures which genes the *FRIGIDA* (*FRI*) gene and a
-simulated winter switch on or off, checks every sample, and reproduces the published result with one command.
+[![tests](https://github.com/shabrozkhanbaloch/arabidopsis-flowering-rnaseq/actions/workflows/tests.yml/badge.svg)](https://github.com/shabrozkhanbaloch/arabidopsis-flowering-rnaseq/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+A reproducible workflow that rebuilds a published plant RNA-seq analysis from the raw reads, with one command.
+
+## About this project
+
+This project starts from public sequencing data and ends with the published biological result, with every step
+scripted, pinned and tested. It began as a first look at the *Arabidopsis* genome and grew into a full RNA-seq
+study: it measures which genes the *FRIGIDA* gene and a simulated winter switch on or off, checks every sample's
+identity from its own DNA, compares the results with the published paper, and tests whether the conclusions hold.
+It is built to show what a complete, reproducible bioinformatics analysis looks like.
+
+| | |
+| --- | --- |
+| **Question** | How do *FRI* and winter cold control flowering genes? |
+| **Data** | 24 leaf RNA-seq samples, *Arabidopsis thaliana* ([PRJNA1010891](https://www.ncbi.nlm.nih.gov/bioproject/1010891)) |
+| **Tools** | Snakemake, fastp, salmon, DESeq2, minimap2, bcftools, Python |
+| **Main finding** | Winter undoes the effect of *FRI* through *FLC* alone: 6 of about 17,000 genes follow this pattern |
+| **Reproduce** | `./install.sh && make run`, 2 to 3 hours on 16 cores |
 
 ## Why
 
-Many plants flower only after a winter. In *Arabidopsis thaliana* this depends on two genes: *FRI* switches on
-*FLC*, a gene that blocks flowering, and a long cold spell switches *FLC* off again. Plants without a working *FRI*
-(the lab strain Col) flower without winter.
+Many plants flower only after a winter. In *Arabidopsis* this depends on three things:
 
-This project tests that model on leaf RNA-seq from
-[Huang, Schmitt & Runcie (2024), *New Phytologist*](https://doi.org/10.1111/nph.19680) (data:
-[PRJNA1010891](https://www.ncbi.nlm.nih.gov/bioproject/1010891)). The 24 samples come from three groups:
-Col, Col with a working *FRI* (Col-FRI), and Col-FRI after six weeks at 4 °C (vernalised).
+- ***FRI*** (*FRIGIDA*) switches on *FLC*. The lab strain Col carries a broken copy.
+- ***FLC*** (*FLOWERING LOCUS C*) blocks flowering by holding back the genes that start it (*FT*, *SOC1*, *TSF*).
+- **Vernalisation**, a long cold spell, switches *FLC* off for good, so the plant can flower in spring.
+
+The data come from [Huang, Schmitt & Runcie (2024), *New Phytologist*](https://doi.org/10.1111/nph.19680):
+leaves of Col, Col with a working *FRI* (Col-FRI), and Col-FRI after six weeks at 4 °C (vernalised).
 
 ## Key results
 
@@ -21,26 +39,34 @@ Col, Col with a working *FRI* (Col-FRI), and Col-FRI after six weeks at 4 °C (v
 ![Flowering pathway with measured changes](results/figures/figure7_flowering_pathway.png)
 
 Each box is a gene. The left cell is the effect of *FRI*, the right cell the effect of cold (brown = up,
-blue = down). *FLC*'s targets *FT*, *TSF* and *SOC1* go down with *FRI* and up after winter, as expected for genes
-that *FLC* holds back. Cold also lowers two other flowering brakes (*FLM*, *MAF3*) and raises *AGL19*, changes
-that *FRI* alone does not cause.
+blue = down). *FLC*'s targets *FT*, *TSF* and *SOC1* go down with *FRI* and up after winter. Cold also lowers two
+other flowering brakes (*FLM*, *MAF3*) and raises *AGL19*, changes that *FRI* alone does not cause.
 
-### 2. The effect is clear in every single plant
+### 2. What winter undoes is *FLC* and its targets, nothing else
+
+<p align="center"><img src="results/figures/figure8_fri_vs_cold.png" width="55%" alt="Effect of FRI against effect of cold for every gene"></p>
+
+Each dot is a gene: left to right is the effect of *FRI*, bottom to top the effect of cold. Genes that winter
+puts back sit on the dashed diagonal. Of about 17,000 genes, only six do: *FLC* (bottom right) and five genes that
+move the opposite way, including its known targets *FT*, *TSF* and *SOC1* (top left). Winter does not reset the
+leaf; it undoes *FRI*'s effect through *FLC*.
+
+### 3. The effect is clear in every single plant
 
 ![FLC, FT, SOC1 and FRI in every plant](results/figures/figure5_marker_genes.png)
 
 Each dot is one plant. *FLC* (a) is high only in Col-FRI before winter; *FT* (b) and *SOC1* (c) show the mirror
 image. *FRI* itself (d) is equally active in all groups: the Col version is made but does not work.
 
-### 3. One sample was mislabelled, and its own reads prove it
+### 4. One sample was mislabelled, and its own reads prove it
 
 ![Genotype of each plant from its RNA-seq reads](results/figures/figureS3_genotype.png)
 
 RNA-seq reads also carry the DNA spelling of each gene. Sample Col_NV_10 is labelled Col but carries the working
-*FRI* spelling in 52 of 52 reads (a), like every Col-FRI plant. It is left out of the statistics. Panel b shows the
-stretch of chromosome 4 (0.01-1.07 Mb) that Col-FRI inherited along with *FRI*.
+*FRI* spelling in 52 of 52 reads (a), like every Col-FRI plant, so it is left out of the statistics. Panel b shows
+the stretch of chromosome 4 (0.01-1.07 Mb) that Col-FRI inherited along with *FRI*.
 
-### 4. The results hold up
+### 5. The results hold up
 
 ![Sensitivity to hidden variation](results/figures/figureS5_sensitivity.png)
 
@@ -48,9 +74,9 @@ The largest difference between plants is light stress, not treatment (Figure S4)
 factors keeps all 40 cold-responsive genes and all seven flowering genes (b); fold changes agree with the main
 analysis (rank correlation ≥ 0.97).
 
-### 5. Same answer as the paper, with different tools
+### 6. Same answer as the paper, with different tools
 
-The paper lists seven top genes for the effect of winter. Our analysis (salmon + DESeq2 instead of
+The paper lists seven top genes for the effect of winter. This analysis (salmon + DESeq2 instead of
 TopHat + limma-voom) finds the same seven in its top eight:
 
 | Gene | *FLM* | *TSF* | *FLC* | *MAF3* | *SOC1* | *AGL19* | *FT* |
@@ -60,6 +86,38 @@ TopHat + limma-voom) finds the same seven in its top eight:
 | Change with cold | 15× down | 13× up | 66× down | 10× down | 3.9× up | 6.7× up | 8.2× up |
 
 Details, and where the public records differ from the paper: [docs/PAPER_COMPARISON.md](docs/PAPER_COMPARISON.md).
+
+### More figures
+
+<details>
+<summary><b>Genes that change between groups</b> (volcano plots)</summary>
+
+![Volcano plots](results/figures/figure4_volcano.png)
+
+Each dot is a gene: left and right is the size of the change, up is how sure we are. Coloured dots change more
+than 2-fold with confidence. Only 7 or 8 genes do in each comparison, and *FLC* is the top hit for both *FRI* and
+cold. Most other strong hits in (a) and (c) lie in the stretch of DNA that Col-FRI inherited with *FRI* (result 4).
+</details>
+
+<details>
+<summary><b>Which plants look alike</b> (PCA and sample distances)</summary>
+
+![Sample similarity](results/figures/figure3_sample_similarity.png)
+
+Plants close together have similar gene activity. The groups overlap, because the biggest differences between
+plants are light stress and sampling day (Figure S4), not treatment.
+</details>
+
+<details>
+<summary><b>Genome basics</b> (stage 1: GC content and genes per chromosome)</summary>
+
+![Genome basics](results/figures/figure1_gc_and_genes.png)
+
+The five nuclear chromosomes are 36% G or C; the mitochondrion is higher (44.8%) and *E. coli* higher still
+(50.8%). The nuclear chromosomes carry 27,420 protein-coding genes; the mitochondrion and chloroplast about 100 each.
+</details>
+
+All figures (1-9, S1-S5) are explained in plain language in [results/figures/README.md](results/figures/README.md).
 
 ## What the workflow does
 
@@ -72,15 +130,14 @@ Details, and where the public records differ from the paper: [docs/PAPER_COMPARI
 4. **Checks and story** (stage 3): genotype each plant from its reads (minimap2, bcftools), find the genes *FLC*
    controls, test robustness, draw the figures.
 
-Every figure is explained in plain language in [results/figures/README.md](results/figures/README.md).
-
 ## How to reproduce
 
 You need Linux and [Miniforge](https://github.com/conda-forge/miniforge#install) (conda/mamba). Everything else
 is installed for you.
 
 ```bash
-git clone <this repository> && cd arabidopsis-flowering-rnaseq
+git clone https://github.com/shabrozkhanbaloch/arabidopsis-flowering-rnaseq.git
+cd arabidopsis-flowering-rnaseq
 ./install.sh                  # one-time setup, pinned versions (10-20 min)
 conda activate arabidopsis
 make test                     # 32 self-tests, under a minute
@@ -89,10 +146,7 @@ make run CORES=16             # downloads the data and runs every step
 
 Tested on 16 cores and 125 GB RAM: the full run took 2 to 3 hours and about 40 GB of disk (31 GB of it
 raw reads). Only want the genome part? Set `rnaseq: enabled: false` in `config/config.yaml`: about 50 MB and a
-few minutes.
-
-All outputs land in `results/`; the figures in `results/figures/`. Settings, outputs and troubleshooting:
-[docs/USAGE.md](docs/USAGE.md).
+few minutes. All outputs land in `results/`. Settings, outputs and troubleshooting: [docs/USAGE.md](docs/USAGE.md).
 
 ### What makes it reproducible
 
@@ -100,22 +154,27 @@ All outputs land in `results/`; the figures in `results/figures/`. Settings, out
   pinned environment (`workflow/envs/*.pin.txt`).
 - **Verified data**: every download is checked against its published checksum and read count.
 - **One command**: Snakemake reruns only what changed, including steps whose code changed.
-- **Tested**: unit tests on tiny example files; cross-checks against standard tools in every run.
-- **Logged**: tool versions and file checksums in `results/run_info.txt`; fixed random seeds.
-- **Byte-identical reruns**: figures carry no timestamps, so rerunning on the same data gives the same files.
+- **Tested**: self-tests run on every push (badge above); cross-checks against standard tools in every run.
+- **Byte-identical reruns**: fixed random seeds and no timestamps in figures, so the same data gives the same files.
+- **Logged**: tool versions and file checksums in `results/run_info.txt`.
 
 ## More
 
 | Document | Contents |
 | --- | --- |
-| [results/figures/README.md](results/figures/README.md) | Every figure (1-9, S1-S5) explained, with the numbers |
+| [results/figures/README.md](results/figures/README.md) | Every figure explained, with the numbers |
 | [docs/METHODS.md](docs/METHODS.md) | Methods, statistics, checks and limits |
 | [docs/PAPER_COMPARISON.md](docs/PAPER_COMPARISON.md) | Comparison with the published paper |
 | [docs/USAGE.md](docs/USAGE.md) | Outputs, key terms, settings, project layout, troubleshooting |
 | [PLAN.md](PLAN.md) | Plan, decisions and checklist |
 
-## Data and citation
+## Author
 
-Data: Huang P-K, Schmitt J, Runcie DE (2024) Exploring the molecular regulation of vernalization-induced flowering
-synchrony in *Arabidopsis*. *New Phytologist* 242:947-959. [doi:10.1111/nph.19680](https://doi.org/10.1111/nph.19680).
-Reference genome: TAIR10 (Ensembl Plants). Tools and their citations: [docs/METHODS.md](docs/METHODS.md#data-and-software).
+**Shabroz Khan Baloch** · [GitHub](https://github.com/shabrozkhanbaloch) · [Website](https://shabrozkhanbaloch.github.io/)
+
+## Citation and licence
+
+To cite this workflow, use GitHub's "Cite this repository" button ([CITATION.cff](CITATION.cff)). For the data,
+cite Huang P-K, Schmitt J, Runcie DE (2024) *New Phytologist* 242:947-959,
+[doi:10.1111/nph.19680](https://doi.org/10.1111/nph.19680). Tool citations: [docs/METHODS.md](docs/METHODS.md#data-and-software).
+Code under the [MIT licence](LICENSE).
