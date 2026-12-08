@@ -112,6 +112,6 @@ fi
 say "Done. Next:"
 cat <<EOF
     conda activate $ENV_NAME
-    make test        # quick self-test on tiny example files (seconds)
-    make run         # full analysis: downloads ~50 MB, then runs every step
+    make test        # quick self-test on tiny example files (under a minute)
+    make run CORES=16  # full analysis: downloads ~31 GB of reads (~50 MB if rnaseq is disabled), 2-3 hours
 EOF

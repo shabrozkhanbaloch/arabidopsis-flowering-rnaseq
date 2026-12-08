@@ -16,6 +16,7 @@ It is built to show what a complete, reproducible bioinformatics analysis looks 
 | --- | --- |
 | **Question** | How do *FRI* and winter cold control flowering genes? |
 | **Data** | 24 leaf RNA-seq samples, *Arabidopsis thaliana* ([PRJNA1010891](https://www.ncbi.nlm.nih.gov/bioproject/1010891)) |
+| **Design** | Col (11 plants), Col-FRI (6), Col-FRI vernalised (6); one mislabelled Col sample left out (result 4) |
 | **Tools** | Snakemake, fastp, salmon, DESeq2, fgsea, minimap2, bcftools, Python |
 | **Main finding** | Winter undoes the effect of *FRI* through *FLC* alone: 6 of about 17,000 genes follow this pattern |
 | **Reproduce** | `./install.sh && make run`, 2 to 3 hours on 16 cores |
@@ -140,6 +141,8 @@ All figures (1-9, S1-S6) are explained in plain language in [results/figures/REA
 2. **Genome basics** (stage 1): chromosome sizes, GC content and gene counts, compared with *E. coli* and
    cross-checked with standard tools.
 3. **RNA-seq** (stage 2): trim reads (fastp), count them per gene (salmon, tximport), test for changes (DESeq2).
+   Model `~ block + date + group` (tray, sampling day, treatment). A gene "changes" when the test says, at a
+   false discovery rate below 5%, that it changes more than 2-fold.
 4. **Checks and story** (stage 3): genotype each plant from its reads (minimap2, bcftools), find the genes *FLC*
    controls, test robustness and pathways (fgsea), draw the figures.
 
@@ -153,13 +156,16 @@ git clone https://github.com/shabrozkhanbaloch/arabidopsis-flowering-rnaseq.git
 cd arabidopsis-flowering-rnaseq
 ./install.sh                  # one-time setup, pinned versions (10-20 min)
 conda activate arabidopsis
-make test                     # 34 self-tests, under a minute
+make test                     # 35 self-tests, under a minute
 make run CORES=16             # downloads the data and runs every step
 ```
 
 Tested on 16 cores and 125 GB RAM: the full run took 2 to 3 hours and about 40 GB of disk (31 GB of it
 raw reads). Only want the genome part? Set `rnaseq: enabled: false` in `config/config.yaml`: about 50 MB and a
-few minutes. All outputs land in `results/`. Settings, outputs and troubleshooting: [docs/USAGE.md](docs/USAGE.md).
+few minutes. All outputs land in `results/`.
+
+**Step-by-step guide from an empty computer** (what is installed, what is downloaded, how to check you got the
+same results): [docs/REPRODUCE.md](docs/REPRODUCE.md). Settings and troubleshooting: [docs/USAGE.md](docs/USAGE.md).
 
 ### What makes it reproducible
 
@@ -185,6 +191,7 @@ few minutes. All outputs land in `results/`. Settings, outputs and troubleshooti
 
 | Document | Contents |
 | --- | --- |
+| [docs/REPRODUCE.md](docs/REPRODUCE.md) | Reproduce everything from zero: commands, data, software, checks |
 | [results/figures/README.md](results/figures/README.md) | Every figure explained, with the numbers |
 | [docs/METHODS.md](docs/METHODS.md) | Methods, statistics, checks and limits |
 | [docs/PAPER_COMPARISON.md](docs/PAPER_COMPARISON.md) | Comparison with the published paper |

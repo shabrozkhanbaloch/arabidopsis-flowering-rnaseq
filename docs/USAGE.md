@@ -1,13 +1,13 @@
 # Usage: outputs, settings, troubleshooting
 
-Back to the [README](../README.md).
+Back to the [README](../README.md). Step-by-step guide from an empty computer: [REPRODUCE.md](REPRODUCE.md).
 
 ## Quick start
 
 ```bash
 ./install.sh                 # one-time setup, including RNA-seq tools (10-20 minutes)
 conda activate arabidopsis
-make run CORES=16            # downloads ~10 GB of RNA-seq data; about 1-2 hours on 16 cores
+make run CORES=16            # downloads ~31 GB of RNA-seq reads; 2-3 hours on 16 cores
 ```
 
 Only want stage 1? Set `rnaseq: enabled: false` in `config/config.yaml` and use `./install.sh --genome-only`;
