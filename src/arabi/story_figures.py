@@ -283,8 +283,8 @@ def figS3_genotype(calls, sites, segment: tuple[int, int] | None, fri_pos: int, 
     ax_a.set_xlim(-0.6, len(order) - 0.4)
     ax_a.set_ylim(-0.05, 1.05)
     ax_a.set_ylabel("Reads with the other\nstrain's FRI allele (share)")
-    ax_a.text(len(order) - 0.5, 0.93, "working FRI (Col-FRI)", ha="right", fontsize=5, color="#555555")
-    ax_a.text(len(order) - 0.5, 0.05, "broken FRI (Col)", ha="right", fontsize=5, color="#555555")
+    ax_a.text(len(order) - 0.5, 0.86, "working FRI (Col-FRI)", ha="right", va="center", fontsize=5, color="#555555")
+    ax_a.text(len(order) - 0.5, 0.12, "broken FRI (Col)", ha="right", va="center", fontsize=5, color="#555555")
     _panel(ax_a, "a", -0.07)
 
     # One value per variant site: how much more often Col-FRI plants carry the non-reference spelling

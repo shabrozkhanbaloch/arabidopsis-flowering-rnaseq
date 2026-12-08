@@ -1,6 +1,6 @@
-date_utc:        2026-12-08T11:15:20Z
+date_utc:        2026-12-08T11:29:58Z
 host:            Linux 7.0.0-44-generic x86_64
-git_commit:      not a git repository
+git_commit:      eed3801
 ensembl_release: 63
 
 ## downloads (verified)
