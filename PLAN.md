@@ -8,7 +8,8 @@ Status: implemented and run once end to end (2026-12-08). See [README.md](README
 
 ## 1. The task (from the course slides)
 
-The task came from a bioinformatics course exercise ("First Linux look at the TAIR10 genome"); it is summarised
+The task came from an exercise in the Codanics bioinformatics course by Dr Aammar Tufail ("First Linux look at
+the TAIR10 genome"); it is summarised
 here in our own words.
 
 1. Create the conda environment (`00_install.sh`).

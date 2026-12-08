@@ -204,6 +204,11 @@ same results): [docs/REPRODUCE.md](docs/REPRODUCE.md). Settings and troubleshoot
 
 **Shabroz Khan Baloch** · [GitHub](https://github.com/shabrozkhanbaloch) · [Website](https://shabrozkhanbaloch.github.io/)
 
+## Acknowledgements
+
+Special thanks to **Dr Aammar Tufail** and **Codanics**. This project began as an exercise in their
+bioinformatics course ([docs/COURSE_NOTES.md](docs/COURSE_NOTES.md)).
+
 ## Citation and licence
 
 To cite this workflow, use GitHub's "Cite this repository" button ([CITATION.cff](CITATION.cff)). For the data,

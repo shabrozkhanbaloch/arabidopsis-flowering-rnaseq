@@ -1,6 +1,7 @@
 # Notes on the course task
 
-The genome stage started from a bioinformatics course exercise, "First Linux look at the TAIR10 genome". Back to
+The genome stage started from an exercise in the Codanics bioinformatics course by Dr Aammar Tufail, "First Linux
+look at the TAIR10 genome". Special thanks to both. Back to
 the [README](../README.md).
 
 ## The course task, in short
