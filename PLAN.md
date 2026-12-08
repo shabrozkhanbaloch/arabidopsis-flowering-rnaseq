@@ -1,5 +1,9 @@
 # Arabidopsis TAIR10 genome basics: task plan
 
+This file is the working plan and decision log, kept in the order the work was done. Later sections update
+earlier ones (for example, section 13 lists GO enrichment and the genotype check as not done; both were added in
+stage 3). For the current methods see [docs/METHODS.md](docs/METHODS.md).
+
 Status: implemented and run once end to end (2026-12-08). See [README.md](README.md) for how to use it.
 
 ## 1. The task (from the course slides)
@@ -69,7 +73,7 @@ Analysis
 - [x] Chromosome table: length, GC%, N count, compartment
 - [x] Protein-coding genes per chromosome
 - [x] FLC first-transcript exons, plus all transcripts for context
-- [x] Compartment GC% vs *E. coli*; `SUBMISSION.md` with draft sentences
+- [x] Compartment GC% vs *E. coli*; `SUBMISSION.md` with summary sentences
 - [x] Figure (PDF, SVG, PNG, TIFF), source data and plain-language legend
 
 Quality
@@ -88,8 +92,7 @@ Documentation
 
 ## 6. Open items
 
-1. Rewrite the three draft sentences in `results/SUBMISSION.md` in your own words.
-2. If your earlier bacterial analysis used a different species, change `bacterium` in `config/config.yaml` and rerun.
+1. If your earlier bacterial analysis used a different species, change `bacterium` in `config/config.yaml` and rerun.
 
 ---
 
@@ -174,16 +177,16 @@ scientific colour maps (perceptually uniform, readable with colour blindness and
 | Meaning of the isolate prefix not confirmed (paper is paywalled) | Treat prefix as growth cohort ("block"), state this as an assumption in `samples.tsv` and the README. Repeated suffixes (1B6, 2D6) occur in different cohorts, so they are read as tray positions, not the same plant |
 | apeglm needs `coef`, not `contrast` | For each contrast, relevel to its reference and refit the Wald test |
 | abs(LFC) > 1 filter has no defined FDR | Call genes with `lfcThreshold = 1, altHypothesis = "greaterAbs"`; shrunken LFC only for ranking and plots |
-| Strandedness matters (COOLAIR overlaps FLC) | salmon `-l A`; library type per sample saved and shown in the QC table |
+| Strandedness matters (COOLAIR overlaps FLC) | salmon `-l A`; library type per sample saved and shown in the QC table (later: all samples counted as `IU`, see METHODS) |
 | No Col_V group | Add contrast 3, FRI_V vs Col_NV. The text states that the vernalisation effect is measured in the FRI background only |
 | FRI introgression | Flag genes within 1 Mb of FRI (AT4G00650) in the DE tables as "near FRI" |
 | salmon settings | `--gcBias --seqBias`; tx2gene from cDNA/ncRNA headers; `countsFromAbundance = "no"` |
 | Positive control | FLC only; FT and SOC1 shown but not tested |
-| Environments | Two tool environments (CLI, R), pinned with Snakemake pin files |
+| Environments | Two tool environments (CLI, R), pinned with Snakemake pin files (later: four, adding genotype and gsea) |
 | Disk | Trimmed reads marked temporary |
 | Mapping rate | Warn below 80%; report decoy fraction |
 | Figures | One sequential map (batlow), symmetric limits for vik, n per group, MA and dispersion plots as supplementary |
-| Not done (documented) | Genotype check for the *fri* deletion; GO enrichment (next step) |
+| Not done (documented) | Genotype check for the *fri* deletion; GO enrichment (both done later, in stage 3) |
 
 ## 14. Checklist (stage 2)
 

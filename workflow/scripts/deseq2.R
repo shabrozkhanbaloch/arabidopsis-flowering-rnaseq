@@ -122,4 +122,12 @@ for (ct in p[["contrasts"]]) {
 }
 write_tsv(do.call(rbind, summary_rows), "summary.tsv")
 
-writeLines(capture.output(sessionInfo()), file.path(out_dir, "sessionInfo.txt"))
+# Software versions. Lines that describe the computer rather than the software (operating system, library
+# paths, locale, time zone) are left out, so the file is the same on every machine with the same packages.
+si <- capture.output(sessionInfo())
+drop <- grepl("^(Running under|Matrix products|BLAS|LAPACK|time zone|tzcode)", si)
+loc <- which(si == "locale:")
+if (length(loc) == 1) drop[loc:(loc + which(si[-seq_len(loc)] == "")[1])] <- TRUE   # locale block + blank line
+si <- si[!drop]
+si <- si[!(si == "" & c(FALSE, head(si, -1) == ""))]                                  # no double blank lines
+writeLines(si, file.path(out_dir, "sessionInfo.txt"))

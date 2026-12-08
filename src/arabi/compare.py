@@ -43,11 +43,10 @@ def _vs(a: float, b: float) -> str:
 
 
 def three_sentences(comp, bacterium_short: str) -> list[str]:
-    """Draft three sentences from the numbers.
+    """Three summary sentences filled in from the numbers.
 
     Every comparison word (above / below / about the same) is computed, never
     hard-coded, so the text stays correct if the data or the bacterium change.
-    The user is expected to rewrite them in their own words.
     """
     row = {r.compartment: r for r in comp.itertuples()}
     nu, pt, mt, ba = (row[k] for k in ORDER)
@@ -95,13 +94,13 @@ Total protein-coding genes: {int(genes.iloc[-1]['protein_coding_genes'])}
 
 {md(comp)}
 
-## Three sentences (draft)
+## Summary in three sentences
 
 1. {sentences[0]}
 2. {sentences[1]}
 3. {sentences[2]}
 
-Draft generated from the numbers above. Rewrite in your own words before submitting.
+Filled in automatically from the numbers above.
 
 ## FLC (AT5G10140)
 

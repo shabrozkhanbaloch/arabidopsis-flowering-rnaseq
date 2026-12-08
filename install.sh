@@ -5,12 +5,14 @@
 #   ./install.sh               create (or update) the conda environment from environment.yml
 #   ./install.sh --from-lock   rebuild the exact environment from environment.lock.txt
 #   ./install.sh --genome-only skip the RNA-seq tool environments (stage 1 only)
+#   ./install.sh --write-lock  also rewrite environment.lock.txt from the new environment (maintainers only)
 #   ./install.sh --help
 #
 # Steps:
 #   1. find a conda-style package manager (mamba, micromamba or conda)
 #   2. create or update an isolated environment called "arabidopsis"
-#   3. write environment.lock.txt (exact package list) for identical rebuilds
+#   3. with --write-lock: rewrite environment.lock.txt (exact package list); otherwise the
+#      lock file that comes with the repository is left untouched
 #   4. print the version of every tool, so you can see it worked
 #   5. build the RNA-seq tool environments (salmon, fastp, DESeq2, ...) and pin
 #      their exact packages in workflow/envs/*.linux-64.pin.txt
@@ -22,6 +24,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"   # folder this script live
 ENV_FILE="$HERE/environment.yml"
 LOCK_FILE="$HERE/environment.lock.txt"
 FROM_LOCK=0
+WRITE_LOCK=0
 TOOLS=1
 
 say()  { printf '\033[1;32m==>\033[0m %s\n' "$*"; }              # green progress message
@@ -31,7 +34,8 @@ for arg in "$@"; do
   case "$arg" in
     --from-lock)   FROM_LOCK=1 ;;
     --genome-only) TOOLS=0 ;;
-    -h|--help)     sed -n '2,17p' "$0"; exit 0 ;;   # print the header comment above
+    --write-lock)  WRITE_LOCK=1 ;;
+    -h|--help)     sed -n '2,19p' "$0"; exit 0 ;;   # print the header comment above
     *)             fail "unknown option '$arg' (try --help)" ;;
   esac
 done
@@ -73,10 +77,10 @@ fi
 run() { "$PM" run -n "$ENV_NAME" "$@"; }
 
 # 3. Lock file: exact URLs + MD5 of every package that was installed -----------
-if [[ $FROM_LOCK -eq 0 ]]; then
+# conda (not mamba) writes the "@EXPLICIT" header that makes these lists re-installable.
+if command -v conda >/dev/null 2>&1; then LISTER=conda; else LISTER="$PM"; fi
+if [[ $WRITE_LOCK -eq 1 && $FROM_LOCK -eq 0 ]]; then
   say "Writing exact package list to $(basename "$LOCK_FILE")"
-  # conda (not mamba) writes the "@EXPLICIT" header that makes the file re-installable.
-  if command -v conda >/dev/null 2>&1; then LISTER=conda; else LISTER="$PM"; fi
   "$LISTER" list -n "$ENV_NAME" --explicit --md5 > "$LOCK_FILE"
   grep -q '^@EXPLICIT' "$LOCK_FILE" || fail "lock file is missing the @EXPLICIT header"
 fi

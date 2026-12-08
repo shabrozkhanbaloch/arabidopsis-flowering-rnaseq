@@ -5,7 +5,7 @@ Figure 8  what cold undoes: each gene's FRI effect against its vernalisation eff
 Figure 9  FLC against its target genes FT and SOC1, plant by plant
 Figure S3 genotype from the reads: FRI allele per sample and the introgressed segment
 
-Same style as the other figures (Nature widths, Arial 5-7 pt, Okabe-Ito groups,
+Same style as the other figures (Nature widths, Liberation Sans 5-7 pt, Okabe-Ito groups,
 Crameri vik for signed changes, 45 degree category labels).
 """
 

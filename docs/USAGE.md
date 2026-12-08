@@ -23,7 +23,7 @@ simplest). Everything else is installed by `install.sh`.
 
 | File | What it answers |
 | --- | --- |
-| `results/SUBMISSION.md` | All answers in one place: tables, draft sentences, FLC exon count |
+| `results/SUBMISSION.md` | All answers in one place: tables, summary sentences, FLC exon count |
 | `results/tables/chromosome_table.tsv` | Length and GC% of each chromosome, Mt and Pt |
 | `results/tables/protein_coding_genes_per_chromosome.tsv` | Protein-coding genes per chromosome |
 | `results/tables/AT5G10140_transcripts.tsv` | All versions (transcripts) of the FLC gene and their exon counts |
@@ -35,7 +35,7 @@ simplest). Everything else is installed by `install.sh`.
 | `results/run_info.txt` | Date, data release, file checksums and tool versions of the run |
 | **Stage 2** | |
 | `results/figures/README.md` | **Every figure explained in plain language, with the numbers filled in** |
-| `results/figures/figure2-6*`, `figureS1-S2*` | RNA-seq figures (PDF, SVG, 600 dpi PNG) and their source data |
+| `results/figures/figure2-6*`, `figureS1-S2*` | RNA-seq figures (PDF, SVG, 600 dpi PNG); source data for 2-6 (S1-S2 use the DESeq2 tables) |
 | `results/rnaseq/deseq2/<comparison>.tsv` | Every gene: fold change, adjusted P value, up/down call, "near FRI" flag |
 | `results/rnaseq/deseq2/summary.tsv` | Number of genes up and down in each comparison |
 | `results/rnaseq/qc/sample_qc.tsv` | Reads, mapping rate and library type per sample |
@@ -95,7 +95,7 @@ config/config.yaml      all settings: data URLs, release, gene, bacterium, RNA-s
 config/samples.tsv      the 24 RNA-seq samples (groups, URLs, checksums)
 workflow/Snakefile      the workflow; steps live in workflow/rules/*.smk
 workflow/envs/          pinned tool environments for the RNA-seq and genotype steps
-workflow/scripts/       the original slide commands; deseq2.R; sensitivity.R
+workflow/scripts/       the original slide commands; deseq2.R, sensitivity.R, gsea.R
 src/arabi/              Python modules, one job each
 tests/                  self-tests with tiny example files and synthetic RNA-seq results
 docs/                   workflow diagram, methods, usage, paper comparison, course slides
@@ -117,4 +117,4 @@ PLAN.md                 task plan and checklist
 | `read pairs ... != expected` | The SRA file is incomplete. Delete it from `resources/sra/` and rerun |
 | QC warning about mapping rate | See `results/rnaseq/qc/warnings.txt` and the MultiQC report; consider removing the sample |
 | `Directory cannot be locked` | A previous run was interrupted. Run `snakemake --unlock`, then `make run` |
-| Need a clean start | `make clean` removes results; `make clean-all` also removes downloads |
+| Need a clean start | `make clean` removes results and logs (`git checkout results/` brings back the published ones); `make clean-all` also removes downloads |

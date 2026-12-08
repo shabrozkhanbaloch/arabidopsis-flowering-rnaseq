@@ -30,9 +30,14 @@ def _style():
     import matplotlib as mpl
     from matplotlib import font_manager
 
-    available = {f.name for f in font_manager.fontManager.ttflist}
-    family = next((f for f in ("Arial", "Helvetica", "Liberation Sans", "DejaVu Sans") if f in available),
-                  "sans-serif")
+    # Font: Liberation Sans (same letter widths as Arial), shipped in src/arabi/fonts/ under the SIL Open Font
+    # License. Using the bundled copy, never a system font, makes the figure files identical on every computer.
+    fonts_dir = Path(__file__).parent / "fonts"
+    family = "Liberation Sans"
+    fm = font_manager.fontManager
+    fm.ttflist = [f for f in fm.ttflist if f.name != family]       # drop any system copy (could be another version)
+    for ttf in sorted(fonts_dir.glob("LiberationSans-*.ttf")):
+        fm.addfont(str(ttf))
     mpl.rcParams.update({
         "font.family": "sans-serif", "font.sans-serif": [family], "font.size": 6,
         "axes.labelsize": 7, "axes.titlesize": 7, "xtick.labelsize": 6, "ytick.labelsize": 6,

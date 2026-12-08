@@ -80,7 +80,7 @@ rule run_info:
         {{
           echo "date_utc:        $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           echo "host:            $(uname -srm)"
-          echo "git_commit:      $(git rev-parse --short HEAD 2>/dev/null || echo 'not a git repository')"
+          echo "git_commit:      $(git describe --always --dirty --exclude '*' 2>/dev/null || echo 'not a git repository')"
           echo "ensembl_release: {params.release}"
           echo
           echo "## downloads (verified)"

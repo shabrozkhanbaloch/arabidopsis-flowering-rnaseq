@@ -1,5 +1,7 @@
 """Tests for arabi.compare (pooled GC%, sentence logic) and a smoke test of arabi.figure."""
 
+from pathlib import Path
+
 import pandas as pd
 
 from arabi.compare import compartment_table, three_sentences
@@ -54,3 +56,20 @@ def test_figure_writes_all_formats(tmp_path):
         assert (tmp_path / f"fig.{ext}").stat().st_size > 0
     src = pd.read_csv(tmp_path / "fig_source_data.tsv", sep="\t")
     assert set(src["panel"]) == {"a", "b"}
+
+
+def test_figures_use_the_bundled_font():
+    """Figures always use the Liberation Sans files shipped in src/arabi/fonts/, never a system copy."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from matplotlib import font_manager
+
+    from arabi.figure import _style
+
+    _style()
+    fonts_dir = (Path(__file__).parents[1] / "src" / "arabi" / "fonts").resolve()
+    for style in ("normal", "italic"):
+        for weight in ("normal", "bold"):
+            prop = font_manager.FontProperties(family="Liberation Sans", style=style, weight=weight)
+            assert Path(font_manager.findfont(prop, fallback_to_default=False)).resolve().parent == fonts_dir

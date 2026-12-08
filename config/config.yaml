@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------
-# All settings live here. Change a value, re-run `snakemake`, and only the
+# All settings live here. Change a value, re-run `make run`, and only the
 # affected steps are redone.
 # ---------------------------------------------------------------------------
 
@@ -38,7 +38,7 @@ bacterium:
 gc_tolerance: 0.01
 
 # ---------------------------------------------------------------------------
-# Stage 2: RNA-seq. Set enabled: false to run only stage 1 (no 16 GB download).
+# Stage 2: RNA-seq. Set enabled: false to run only stage 1 (no 31 GB download of reads).
 # ---------------------------------------------------------------------------
 rnaseq:
   enabled: true

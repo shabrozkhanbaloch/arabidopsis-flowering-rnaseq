@@ -46,11 +46,11 @@ of cold. (3) Vernalised Col-FRI vs Col: does cold bring plants back to the Col s
 | Clean | fastp | Remove adapter sequence and low-quality ends; quality report per sample |
 | Count | salmon | Match reads to the 54,013 known transcripts; the genome is used as a decoy so stray reads are not forced onto genes. All samples are counted as unstranded (`salmon_libtype: IU`, see below) |
 | Gene totals | tximport | Add up transcripts per gene, keeping transcript length information |
-| Test | DESeq2 + apeglm | Compare groups, correcting for growth cohort and sampling day (`~ block + date + group`). A gene counts as changed if its change is significantly larger than 2-fold (FDR 5%) |
+| Test | DESeq2 + apeglm | Compare groups, correcting for plant batch (most likely a tray) and sampling day (`~ block + date + group`). A gene counts as changed if its change is significantly larger than 2-fold (FDR 5%) |
 | Check | Python | QC table and warnings; FLC positive control |
 | Report | MultiQC, Python | QC report, Figures 2-6 and S1-S2, plain-language figure guide |
 
-Statistical details: genes with fewer than 10 reads in at least 6 samples are not tested. Significance uses
+Statistical details: a gene is tested only if it has at least 10 reads in at least 6 samples. Significance uses
 DESeq2's `lfcThreshold = 1` test, so the false discovery rate refers to the 2-fold cut-off itself. apeglm
 shrinkage is used only for ranking and plots. Organelle genes (chromosomes Mt and Pt, 247 genes) are not
 tested, because the share of organelle RNA varies between library preparations; the mitochondrial gene atp9
@@ -134,10 +134,11 @@ shows, how to read it, and what it tells us, with the numbers filled in from the
 | S3 | Genotype from the reads: FRI allele per plant, inherited DNA segment |
 | S4 | What the largest differences between plants follow (light stress, not treatment) |
 | S5 | Sensitivity: genes and flowering-gene changes with 0-3 hidden factors |
+| S6 | Pathway analysis: processes shifted by cold; does the Col vs Col-FRI difference survive cold? |
 
 Figure standards (Nature artwork guidelines):
 
-- 183 mm wide (double column; Figure 8 120 mm, Figure S2 89 mm), shown at the same scale on screen, Arial at 5-8 pt, gene names in italics
+- 183 mm wide (double column; Figure 8 120 mm, Figure S2 89 mm), shown at the same scale on screen, Liberation Sans (same letter widths as Arial, shipped with the code) at 5-8 pt, gene names in italics
 - category labels (sample, group, chromosome names) at 45°; numeric axes horizontal
 - vector PDF and SVG with editable text, plus 600 dpi PNG
 - groups: Okabe-Ito colours validated for colour blindness, each group also with its own marker shape

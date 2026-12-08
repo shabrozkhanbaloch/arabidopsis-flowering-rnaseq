@@ -1,7 +1,7 @@
 # =============================================================================
 # Arabidopsis thaliana (TAIR10) genome basics: Snakemake workflow
 #
-#   snakemake --cores 4          run everything
+#   snakemake --sdm conda --cores 4   run everything (same as "make run"; --sdm conda gives each step its tools)
 #   snakemake -n                 dry run: show what would be done
 #   snakemake --dag | dot -Tsvg > dag.svg    draw the workflow
 #

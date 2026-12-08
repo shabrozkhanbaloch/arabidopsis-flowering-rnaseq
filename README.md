@@ -19,7 +19,7 @@ It is built to show what a complete, reproducible bioinformatics analysis looks 
 | **Design** | Col (11 plants), Col-FRI (6), Col-FRI vernalised (6); one mislabelled Col sample left out (result 4) |
 | **Tools** | Snakemake, fastp, salmon, DESeq2, fgsea, minimap2, bcftools, Python |
 | **Main finding** | Winter undoes the effect of *FRI* through *FLC* alone: 6 of about 17,000 genes follow this pattern |
-| **Reproduce** | `./install.sh && make run`, 2 to 3 hours on 16 cores |
+| **Reproduce** | `./install.sh`, `conda activate arabidopsis`, `make run CORES=16`: 2 to 3 hours on 16 cores ([guide](docs/REPRODUCE.md)) |
 
 ## Why
 
@@ -141,7 +141,7 @@ All figures (1-9, S1-S6) are explained in plain language in [results/figures/REA
 2. **Genome basics** (stage 1): chromosome sizes, GC content and gene counts, compared with *E. coli* and
    cross-checked with standard tools.
 3. **RNA-seq** (stage 2): trim reads (fastp), count them per gene (salmon, tximport), test for changes (DESeq2).
-   Model `~ block + date + group` (tray, sampling day, treatment). A gene "changes" when the test says, at a
+   Model `~ block + date + group` (plant batch, most likely a tray; sampling day; treatment). A gene "changes" when the test says, at a
    false discovery rate below 5%, that it changes more than 2-fold.
 4. **Checks and story** (stage 3): genotype each plant from its reads (minimap2, bcftools), find the genes *FLC*
    controls, test robustness and pathways (fgsea), draw the figures.
@@ -174,7 +174,8 @@ same results): [docs/REPRODUCE.md](docs/REPRODUCE.md). Settings and troubleshoot
 - **Verified data**: every download is checked against its published checksum and read count.
 - **One command**: Snakemake reruns only what changed, including steps whose code changed.
 - **Tested**: self-tests run on GitHub on every push; cross-checks against standard tools in every run.
-- **Byte-identical reruns**: fixed random seeds and no timestamps in figures, so the same data gives the same files.
+- **Byte-identical reruns**: fixed random seeds, no timestamps or machine details in output files, and a font
+  shipped with the code, so the same data gives the same files.
 - **Logged**: tool versions and file checksums in `results/run_info.txt`.
 
 ## Limits

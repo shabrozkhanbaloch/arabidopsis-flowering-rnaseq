@@ -512,7 +512,7 @@ def write_readme(cfg: dict, figures_dir: str | Path, results_dir: str | Path, ou
     parts = ["# Figures explained\n",
              "Every figure in this folder, explained for readers without a biology background. "
              "Numbers are filled in automatically from the results. Each figure comes as PDF and SVG "
-             "(for editing) and 600 dpi PNG, with the plotted numbers in `*_source_data.tsv`.\n",
+             "(for editing) and 600 dpi PNG, with the plotted numbers in `*_source_data.tsv` (Figures S1 and S2 plot the DESeq2 tables in `results/rnaseq/deseq2/`).\n",
              section_fig1(figures_dir)]
     rna = cfg.get("rnaseq", {})
     if rna.get("enabled"):

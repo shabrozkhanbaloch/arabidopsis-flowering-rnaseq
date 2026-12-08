@@ -38,7 +38,7 @@ The rest of this page explains each step.
 | Operating system | Linux x86-64 | macOS and Windows are not supported (some tools exist only for Linux) |
 | CPU cores | 16 | Fewer cores work, just more slowly (`CORES=4`) |
 | Memory | 125 GB | Smaller machines have not been tested |
-| Free disk | about 40 GB | 32 GB downloaded reads, 4.6 GB software, 3 GB results |
+| Free disk | about 40 GB | 31 GB reads, 4.6 GB software, 3 GB results, 0.2 GB genome indexes |
 | Internet | needed for steps 1, 2, 3 and 5 | About 31 GB is downloaded |
 | Time | 2-3 hours on 16 cores | Plus 10-20 minutes for the one-time software install |
 
@@ -88,7 +88,8 @@ How the versions stay fixed:
 - `environment.yml` and `workflow/envs/*.yaml` name a version for every main tool.
 - `environment.lock.txt` and `workflow/envs/*.linux-64.pin.txt` list every package, including all dependencies,
   by exact download address and checksum. Snakemake uses the pin files automatically.
-- For a package-for-package copy of the main environment, use `./install.sh --from-lock`.
+- For a package-for-package copy of the main environment, use `./install.sh --from-lock`. Plain `./install.sh`
+  never changes the lock file that comes with the repository.
 
 Only want the genome part (stage 1)? Use `./install.sh --genome-only` and set `rnaseq: enabled: false` in
 `config/config.yaml`. That needs about 50 MB of data and a few minutes.
@@ -143,7 +144,7 @@ The diagram in the README shows every step and how the steps connect.
 
 | Folder | Contents |
 | --- | --- |
-| `results/figures/` | every figure as PDF, SVG and PNG, its plotted numbers (`*_source_data.tsv`), and `README.md` explaining each one |
+| `results/figures/` | every figure as PDF, SVG and PNG, its plotted numbers (`*_source_data.tsv`; S1 and S2 use the DESeq2 tables), and `README.md` explaining each one |
 | `results/rnaseq/deseq2/` | test results per comparison, normalised counts |
 | `results/rnaseq/` | QC, genotype, sensitivity, pathway and FLC-dependent gene tables |
 | `results/run_info.txt` | date, git commit, tool versions and file checksums of this run |
@@ -194,7 +195,7 @@ To see what changed in a table: `git diff results/<file>`. To compare the main n
 | `make run CORES=16` | run everything |
 | `snakemake --unlock` | clear the lock after an interrupted run |
 | `make diagram` | redraw the workflow diagram |
-| `make clean` | delete results and logs (keeps the downloads) |
+| `make clean` | delete results and logs (keeps downloads and installed tools; `git checkout results/` restores the published results) |
 | `make clean-all` | also delete the downloads |
 
 Problems not covered here: see [Troubleshooting in USAGE.md](USAGE.md#troubleshooting).
