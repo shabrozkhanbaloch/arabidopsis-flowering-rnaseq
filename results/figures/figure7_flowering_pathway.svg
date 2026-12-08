@@ -420,150 +420,150 @@ z
     <!-- $\it{FRI}$ -->
     <g style="fill: #222222" transform="translate(48.683976 80.695978)">
      <text>
-      <tspan x="0" y="-0.34375" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">F</tspan>
-      <tspan x="3.970459" y="-0.34375" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">R</tspan>
-      <tspan x="8.664551" y="-0.34375" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">I</tspan>
+      <tspan x="0" y="-0.53125" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">F</tspan>
+      <tspan x="3.970459" y="-0.53125" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">R</tspan>
+      <tspan x="8.664551" y="-0.53125" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">I</tspan>
      </text>
     </g>
    </g>
    <g id="text_2">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="40.658854" y="94.284984" transform="rotate(-0 40.658854 94.284984)">n.s.</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222222" x="40.658854" y="94.284984" transform="rotate(-0 40.658854 94.284984)">n.s.</text>
    </g>
    <g id="text_3">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="65.496132" y="94.284984" transform="rotate(-0 65.496132 94.284984)">n.s.</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222222" x="65.496132" y="94.284984" transform="rotate(-0 65.496132 94.284984)">n.s.</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(38.945226 233.648169)">Winter cold</text>
-    <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(35.109445 240.178442)">(vernalisation)</text>
+    <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; fill: #222222" transform="translate(38.945226 233.648228)">Winter cold</text>
+    <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; fill: #222222" transform="translate(35.109445 240.178501)">(vernalisation)</text>
    </g>
    <g id="text_5">
     <!-- $\it{FLC}$ -->
-    <g style="fill: #222222" transform="translate(169.814161 80.702389)">
+    <g style="fill: #222222" transform="translate(169.814161 80.695978)">
      <text>
-      <tspan x="0" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">F</tspan>
-      <tspan x="3.970459" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">L</tspan>
-      <tspan x="7.585449" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">C</tspan>
+      <tspan x="0" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">F</tspan>
+      <tspan x="3.970459" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">L</tspan>
+      <tspan x="7.585449" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">C</tspan>
      </text>
     </g>
    </g>
    <g id="text_6">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="162.666539" y="94.284984" transform="rotate(-0 162.666539 94.284984)">105x up</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="162.666539" y="94.284984" transform="rotate(-0 162.666539 94.284984)">105x up</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="187.503817" y="94.284984" transform="rotate(-0 187.503817 94.284984)">66x down</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="187.503817" y="94.284984" transform="rotate(-0 187.503817 94.284984)">66x down</text>
    </g>
    <g id="text_8">
     <!-- $\it{FLM/MAF1}$ -->
     <g style="fill: #222222" transform="translate(159.869161 147.863649)">
      <text>
-      <tspan x="0" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">F</tspan>
-      <tspan x="3.970459" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">L</tspan>
-      <tspan x="7.585449" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">M</tspan>
-      <tspan x="13" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">/</tspan>
-      <tspan x="14.805908" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">M</tspan>
-      <tspan x="20.220459" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">A</tspan>
-      <tspan x="24.555908" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">F</tspan>
-      <tspan x="28.526367" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">1</tspan>
+      <tspan x="0" y="-0.296875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">F</tspan>
+      <tspan x="3.970459" y="-0.296875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">L</tspan>
+      <tspan x="7.585449" y="-0.296875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">M</tspan>
+      <tspan x="13" y="-0.296875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">/</tspan>
+      <tspan x="14.805908" y="-0.296875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">M</tspan>
+      <tspan x="20.220459" y="-0.296875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">A</tspan>
+      <tspan x="24.555908" y="-0.296875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">F</tspan>
+      <tspan x="28.526367" y="-0.296875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
      </text>
     </g>
    </g>
    <g id="text_9">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="162.666539" y="161.446244" transform="rotate(-0 162.666539 161.446244)">n.s.</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222222" x="162.666539" y="161.446244" transform="rotate(-0 162.666539 161.446244)">n.s.</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="187.503817" y="161.446244" transform="rotate(-0 187.503817 161.446244)">15x down</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="187.503817" y="161.446244" transform="rotate(-0 187.503817 161.446244)">15x down</text>
    </g>
    <g id="text_11">
     <!-- $\it{MAF3}$ -->
     <g style="fill: #222222" transform="translate(167.279161 201.123064)">
      <text>
-      <tspan x="0" y="-0.328125" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">M</tspan>
-      <tspan x="5.414551" y="-0.328125" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">A</tspan>
-      <tspan x="9.75" y="-0.328125" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">F</tspan>
-      <tspan x="13.720459" y="-0.328125" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">3</tspan>
+      <tspan x="0" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">M</tspan>
+      <tspan x="5.414551" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">A</tspan>
+      <tspan x="9.75" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">F</tspan>
+      <tspan x="13.720459" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">3</tspan>
      </text>
     </g>
    </g>
    <g id="text_12">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="162.666539" y="214.712071" transform="rotate(-0 162.666539 214.712071)">n.s.</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222222" x="162.666539" y="214.712071" transform="rotate(-0 162.666539 214.712071)">n.s.</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="187.503817" y="214.712071" transform="rotate(-0 187.503817 214.712071)">10x down</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="187.503817" y="214.712071" transform="rotate(-0 187.503817 214.712071)">10x down</text>
    </g>
    <g id="text_14">
     <!-- $\it{FT}$ -->
     <g style="fill: #222222" transform="translate(293.966846 52.905112)">
      <text>
-      <tspan x="0" y="-0.34375" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">F</tspan>
-      <tspan x="3.970459" y="-0.34375" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">T</tspan>
+      <tspan x="0" y="-0.53125" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">F</tspan>
+      <tspan x="3.970459" y="-0.53125" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">T</tspan>
      </text>
     </g>
    </g>
    <g id="text_15">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="284.674224" y="66.494118" transform="rotate(-0 284.674224 66.494118)">3.9x down</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222222" x="284.674224" y="66.494118" transform="rotate(-0 284.674224 66.494118)">3.9x down</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="309.511502" y="66.494118" transform="rotate(-0 309.511502 66.494118)">8.2x up</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="309.511502" y="66.494118" transform="rotate(-0 309.511502 66.494118)">8.2x up</text>
    </g>
    <g id="text_17">
     <!-- $\it{TSF}$ -->
-    <g style="fill: #222222" transform="translate(291.821846 108.493255)">
+    <g style="fill: #222222" transform="translate(291.821846 108.486844)">
      <text>
-      <tspan x="0" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">T</tspan>
-      <tspan x="3.970459" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">S</tspan>
-      <tspan x="8.305908" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">F</tspan>
+      <tspan x="0" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">T</tspan>
+      <tspan x="3.970459" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">S</tspan>
+      <tspan x="8.305908" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">F</tspan>
      </text>
     </g>
    </g>
    <g id="text_18">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="284.674224" y="122.07585" transform="rotate(-0 284.674224 122.07585)">3.4x down</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222222" x="284.674224" y="122.07585" transform="rotate(-0 284.674224 122.07585)">3.4x down</text>
    </g>
    <g id="text_19">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="309.511502" y="122.07585" transform="rotate(-0 309.511502 122.07585)">13x up</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="309.511502" y="122.07585" transform="rotate(-0 309.511502 122.07585)">13x up</text>
    </g>
    <g id="text_20">
     <!-- $\it{SOC1}$ -->
-    <g style="fill: #222222" transform="translate(289.091846 164.074987)">
+    <g style="fill: #222222" transform="translate(289.091846 164.068576)">
      <text>
-      <tspan x="0" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">S</tspan>
-      <tspan x="4.335449" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">O</tspan>
-      <tspan x="9.391357" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">C</tspan>
-      <tspan x="14.085449" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">1</tspan>
+      <tspan x="0" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">S</tspan>
+      <tspan x="4.335449" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">O</tspan>
+      <tspan x="9.391357" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">C</tspan>
+      <tspan x="14.085449" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
      </text>
     </g>
    </g>
    <g id="text_21">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="284.674224" y="177.657582" transform="rotate(-0 284.674224 177.657582)">2.5x down</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222222" x="284.674224" y="177.657582" transform="rotate(-0 284.674224 177.657582)">2.5x down</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="309.511502" y="177.657582" transform="rotate(-0 309.511502 177.657582)">3.9x up</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222222" x="309.511502" y="177.657582" transform="rotate(-0 309.511502 177.657582)">3.9x up</text>
    </g>
    <g id="text_23">
     <!-- $\it{AGL19}$ -->
-    <g style="fill: #222222" transform="translate(287.824346 224.288531)">
+    <g style="fill: #222222" transform="translate(287.824346 224.282119)">
      <text>
-      <tspan x="0" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">A</tspan>
-      <tspan x="4.335449" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">G</tspan>
-      <tspan x="9.391357" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">L</tspan>
-      <tspan x="13.006348" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">1</tspan>
-      <tspan x="16.621338" y="-0.265625" style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222">9</tspan>
+      <tspan x="0" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">A</tspan>
+      <tspan x="4.335449" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">G</tspan>
+      <tspan x="9.391357" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">L</tspan>
+      <tspan x="13.006348" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
+      <tspan x="16.621338" y="-0.46875" style="font-style: italic; font-size: 6.5px; font-family: 'Liberation Sans'; fill: #222222">9</tspan>
      </text>
     </g>
    </g>
    <g id="text_24">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="284.674224" y="237.871126" transform="rotate(-0 284.674224 237.871126)">n.s.</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222222" x="284.674224" y="237.871126" transform="rotate(-0 284.674224 237.871126)">n.s.</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 4.6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="309.511502" y="237.871126" transform="rotate(-0 309.511502 237.871126)">6.7x up</text>
+    <text style="font-size: 4.6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="309.511502" y="237.871126" transform="rotate(-0 309.511502 237.871126)">6.7x up</text>
    </g>
    <g id="text_26">
-    <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="411.257197" y="146.592991" transform="rotate(-0 411.257197 146.592991)">Flowering</text>
+    <text style="font-weight: 700; font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222222" x="411.257197" y="146.588772" transform="rotate(-0 411.257197 146.588772)">Flowering</text>
    </g>
    <g id="text_27">
-    <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="19.089638" y="34.043129" transform="rotate(-0 19.089638 34.043129)">In each gene box: left cell = effect of FRI (Col-FRI vs Col); right cell = effect of cold (vernalised vs not vernalised Col-FRI). n.s. = not significant.</text>
+    <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="19.089638" y="34.043129" transform="rotate(-0 19.089638 34.043129)">In each gene box: left cell = effect of FRI (Col-FRI vs Col); right cell = effect of cold (vernalised vs not vernalised Col-FRI). n.s. = not significant.</text>
    </g>
    <g id="text_28">
-    <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="19.089638" y="44.464704" transform="rotate(-0 19.089638 44.464704)">Arrow = promotes;  bar = represses;  solid = known from earlier studies;  dashed = seen in this data only.</text>
+    <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="19.089638" y="44.464704" transform="rotate(-0 19.089638 44.464704)">Arrow = promotes;  bar = represses;  solid = known from earlier studies;  dashed = seen in this data only.</text>
    </g>
   </g>
   <g id="axes_2">
@@ -591,7 +591,7 @@ L 2 0
       </g>
      </g>
      <g id="text_29">
-      <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="473.403622" y="190.324005" transform="rotate(-0 473.403622 190.324005)">64x down</text>
+      <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="473.403622" y="190.324005" transform="rotate(-0 473.403622 190.324005)">64x down</text>
      </g>
     </g>
     <g id="ytick_2">
@@ -601,7 +601,7 @@ L 2 0
       </g>
      </g>
      <g id="text_30">
-      <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="473.403622" y="163.394872" transform="rotate(-0 473.403622 163.394872)">8x down</text>
+      <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="473.403622" y="163.394872" transform="rotate(-0 473.403622 163.394872)">8x down</text>
      </g>
     </g>
     <g id="ytick_3">
@@ -611,7 +611,7 @@ L 2 0
       </g>
      </g>
      <g id="text_31">
-      <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="473.403622" y="136.465738" transform="rotate(-0 473.403622 136.465738)">no change</text>
+      <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="473.403622" y="136.465738" transform="rotate(-0 473.403622 136.465738)">no change</text>
      </g>
     </g>
     <g id="ytick_4">
@@ -621,7 +621,7 @@ L 2 0
       </g>
      </g>
      <g id="text_32">
-      <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="473.403622" y="109.536604" transform="rotate(-0 473.403622 109.536604)">8x up</text>
+      <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="473.403622" y="109.536604" transform="rotate(-0 473.403622 109.536604)">8x up</text>
      </g>
     </g>
     <g id="ytick_5">
@@ -631,11 +631,11 @@ L 2 0
       </g>
      </g>
      <g id="text_33">
-      <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="473.403622" y="82.60747" transform="rotate(-0 473.403622 82.60747)">64x up</text>
+      <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="473.403622" y="82.60747" transform="rotate(-0 473.403622 82.60747)">64x up</text>
      </g>
     </g>
     <g id="text_34">
-     <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="504.396103" y="134.645669" transform="rotate(-90 504.396103 134.645669)">Measured change</text>
+     <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222222" x="504.396103" y="134.645669" transform="rotate(-90 504.396103 134.645669)">Measured change</text>
     </g>
    </g>
    <g id="LineCollection_1"/>

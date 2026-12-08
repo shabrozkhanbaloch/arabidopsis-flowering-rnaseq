@@ -1,6 +1,6 @@
 # Figures explained
 
-Every figure in this folder, explained for readers without a biology background. Numbers are filled in automatically from the results. Each figure comes as PDF and SVG (for editing) and 600 dpi PNG, with the plotted numbers in `*_source_data.tsv`.
+Every figure in this folder, explained for readers without a biology background. Numbers are filled in automatically from the results. Each figure comes as PDF and SVG (for editing) and 600 dpi PNG, with the plotted numbers in `*_source_data.tsv` (Figures S1 and S2 plot the DESeq2 tables in `results/rnaseq/deseq2/`).
 
 ## Figure 1. DNA composition and gene number across the genome
 

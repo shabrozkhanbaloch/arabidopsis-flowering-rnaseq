@@ -26,13 +26,13 @@ Total protein-coding genes: 27628
 | Arabidopsis thaliana | mitochondrion | 1 | 366924 | 44.77 |
 | Escherichia coli K-12 MG1655 | bacterium | 1 | 4641652 | 50.79 |
 
-## Three sentences (draft)
+## Summary in three sentences
 
 1. Nuclear DNA (chromosomes 1-5, 119.1 Mb) is 36.0% GC, 14.8 points below E. coli (50.8%).
 2. Chloroplast DNA (36.3%) is about the same as the nuclear value, and mitochondrial DNA (44.8%) is 8.7 points above it.
 3. All three plant genomes are more AT-rich than E. coli; the mitochondrial genome comes closest.
 
-Draft generated from the numbers above. Rewrite in your own words before submitting.
+Filled in automatically from the numbers above.
 
 ## FLC (AT5G10140)
 

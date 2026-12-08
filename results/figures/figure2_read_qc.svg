@@ -315,7 +315,7 @@ L -2.5 0
       </g>
      </g>
      <g id="text_1">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="119.288756" transform="rotate(-0 35.499213 119.288756)">0</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="119.288756" transform="rotate(-0 35.499213 119.288756)">0</text>
      </g>
     </g>
     <g id="ytick_2">
@@ -325,7 +325,7 @@ L -2.5 0
       </g>
      </g>
      <g id="text_2">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="103.008048" transform="rotate(-0 35.499213 103.008048)">2</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="103.008048" transform="rotate(-0 35.499213 103.008048)">2</text>
      </g>
     </g>
     <g id="ytick_3">
@@ -335,7 +335,7 @@ L -2.5 0
       </g>
      </g>
      <g id="text_3">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="86.727341" transform="rotate(-0 35.499213 86.727341)">4</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="86.727341" transform="rotate(-0 35.499213 86.727341)">4</text>
      </g>
     </g>
     <g id="ytick_4">
@@ -345,7 +345,7 @@ L -2.5 0
       </g>
      </g>
      <g id="text_4">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="70.446633" transform="rotate(-0 35.499213 70.446633)">6</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="70.446633" transform="rotate(-0 35.499213 70.446633)">6</text>
      </g>
     </g>
     <g id="ytick_5">
@@ -355,7 +355,7 @@ L -2.5 0
       </g>
      </g>
      <g id="text_5">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="54.165925" transform="rotate(-0 35.499213 54.165925)">8</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="54.165925" transform="rotate(-0 35.499213 54.165925)">8</text>
      </g>
     </g>
     <g id="ytick_6">
@@ -365,12 +365,12 @@ L -2.5 0
       </g>
      </g>
      <g id="text_6">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="37.885218" transform="rotate(-0 35.499213 37.885218)">10</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="37.885218" transform="rotate(-0 35.499213 37.885218)">10</text>
      </g>
     </g>
     <g id="text_7">
-     <text style="font-size: 7px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(15.209496 96.916669) rotate(-90)">Read pairs after</text>
-     <text style="font-size: 7px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(22.828148 100.405185) rotate(-90)">trimming (millions)</text>
+     <text style="font-size: 7px; font-family: 'Liberation Sans', sans-serif; fill: #222222" transform="translate(15.209633 96.916669) rotate(-90)">Read pairs after</text>
+     <text style="font-size: 7px; font-family: 'Liberation Sans', sans-serif; fill: #222222" transform="translate(22.828285 100.405185) rotate(-90)">trimming (millions)</text>
     </g>
    </g>
    <g id="patch_27">
@@ -384,7 +384,7 @@ L 513.552756 117.104674
 " style="fill: none; stroke: #222222; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_8">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="8.455465" y="21.638519" transform="rotate(-0 8.455465 21.638519)">a</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="8.455465" y="21.638519" transform="rotate(-0 8.455465 21.638519)">a</text>
    </g>
   </g>
   <g id="axes_2">
@@ -592,145 +592,145 @@ z
     <g id="xtick_25">
      <g id="line2d_31"/>
      <g id="text_9">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="56.291778" y="230.100569" transform="rotate(-45 56.291778 230.100569)">Col_NV_1</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="56.291778" y="230.100569" transform="rotate(-45 56.291778 230.100569)">Col_NV_1</text>
      </g>
     </g>
     <g id="xtick_26">
      <g id="line2d_32"/>
      <g id="text_10">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="75.798123" y="230.100569" transform="rotate(-45 75.798123 230.100569)">Col_NV_2</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="75.798123" y="230.100569" transform="rotate(-45 75.798123 230.100569)">Col_NV_2</text>
      </g>
     </g>
     <g id="xtick_27">
      <g id="line2d_33"/>
      <g id="text_11">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="95.304467" y="230.100569" transform="rotate(-45 95.304467 230.100569)">Col_NV_3</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="95.304467" y="230.100569" transform="rotate(-45 95.304467 230.100569)">Col_NV_3</text>
      </g>
     </g>
     <g id="xtick_28">
      <g id="line2d_34"/>
      <g id="text_12">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="114.810812" y="230.100569" transform="rotate(-45 114.810812 230.100569)">Col_NV_4</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="114.810812" y="230.100569" transform="rotate(-45 114.810812 230.100569)">Col_NV_4</text>
      </g>
     </g>
     <g id="xtick_29">
      <g id="line2d_35"/>
      <g id="text_13">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="134.317157" y="230.100569" transform="rotate(-45 134.317157 230.100569)">Col_NV_5</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="134.317157" y="230.100569" transform="rotate(-45 134.317157 230.100569)">Col_NV_5</text>
      </g>
     </g>
     <g id="xtick_30">
      <g id="line2d_36"/>
      <g id="text_14">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="153.823502" y="230.100569" transform="rotate(-45 153.823502 230.100569)">Col_NV_6</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="153.823502" y="230.100569" transform="rotate(-45 153.823502 230.100569)">Col_NV_6</text>
      </g>
     </g>
     <g id="xtick_31">
      <g id="line2d_37"/>
      <g id="text_15">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="173.329846" y="230.100569" transform="rotate(-45 173.329846 230.100569)">Col_NV_7</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="173.329846" y="230.100569" transform="rotate(-45 173.329846 230.100569)">Col_NV_7</text>
      </g>
     </g>
     <g id="xtick_32">
      <g id="line2d_38"/>
      <g id="text_16">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="192.836191" y="230.100569" transform="rotate(-45 192.836191 230.100569)">Col_NV_8</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="192.836191" y="230.100569" transform="rotate(-45 192.836191 230.100569)">Col_NV_8</text>
      </g>
     </g>
     <g id="xtick_33">
      <g id="line2d_39"/>
      <g id="text_17">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="212.342536" y="230.100569" transform="rotate(-45 212.342536 230.100569)">Col_NV_9</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="212.342536" y="230.100569" transform="rotate(-45 212.342536 230.100569)">Col_NV_9</text>
      </g>
     </g>
     <g id="xtick_34">
      <g id="line2d_40"/>
      <g id="text_18">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="231.848881" y="230.100569" transform="rotate(-45 231.848881 230.100569)">Col_NV_10</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="231.848881" y="230.100569" transform="rotate(-45 231.848881 230.100569)">Col_NV_10</text>
      </g>
     </g>
     <g id="xtick_35">
      <g id="line2d_41"/>
      <g id="text_19">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="251.355226" y="230.100569" transform="rotate(-45 251.355226 230.100569)">Col_NV_11</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="251.355226" y="230.100569" transform="rotate(-45 251.355226 230.100569)">Col_NV_11</text>
      </g>
     </g>
     <g id="xtick_36">
      <g id="line2d_42"/>
      <g id="text_20">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="270.86157" y="230.100569" transform="rotate(-45 270.86157 230.100569)">Col_NV_12</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="270.86157" y="230.100569" transform="rotate(-45 270.86157 230.100569)">Col_NV_12</text>
      </g>
     </g>
     <g id="xtick_37">
      <g id="line2d_43"/>
      <g id="text_21">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="290.367915" y="230.100569" transform="rotate(-45 290.367915 230.100569)">FRI_NV_1</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="290.367915" y="230.100569" transform="rotate(-45 290.367915 230.100569)">FRI_NV_1</text>
      </g>
     </g>
     <g id="xtick_38">
      <g id="line2d_44"/>
      <g id="text_22">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="309.87426" y="230.100569" transform="rotate(-45 309.87426 230.100569)">FRI_NV_2</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="309.87426" y="230.100569" transform="rotate(-45 309.87426 230.100569)">FRI_NV_2</text>
      </g>
     </g>
     <g id="xtick_39">
      <g id="line2d_45"/>
      <g id="text_23">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="329.380605" y="230.100569" transform="rotate(-45 329.380605 230.100569)">FRI_NV_3</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="329.380605" y="230.100569" transform="rotate(-45 329.380605 230.100569)">FRI_NV_3</text>
      </g>
     </g>
     <g id="xtick_40">
      <g id="line2d_46"/>
      <g id="text_24">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="348.886949" y="230.100569" transform="rotate(-45 348.886949 230.100569)">FRI_NV_4</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="348.886949" y="230.100569" transform="rotate(-45 348.886949 230.100569)">FRI_NV_4</text>
      </g>
     </g>
     <g id="xtick_41">
      <g id="line2d_47"/>
      <g id="text_25">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="368.393294" y="230.100569" transform="rotate(-45 368.393294 230.100569)">FRI_NV_5</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="368.393294" y="230.100569" transform="rotate(-45 368.393294 230.100569)">FRI_NV_5</text>
      </g>
     </g>
     <g id="xtick_42">
      <g id="line2d_48"/>
      <g id="text_26">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="387.899639" y="230.100569" transform="rotate(-45 387.899639 230.100569)">FRI_NV_6</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="387.899639" y="230.100569" transform="rotate(-45 387.899639 230.100569)">FRI_NV_6</text>
      </g>
     </g>
     <g id="xtick_43">
      <g id="line2d_49"/>
      <g id="text_27">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="407.405984" y="230.100569" transform="rotate(-45 407.405984 230.100569)">FRI_V_1</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="407.405984" y="230.100569" transform="rotate(-45 407.405984 230.100569)">FRI_V_1</text>
      </g>
     </g>
     <g id="xtick_44">
      <g id="line2d_50"/>
      <g id="text_28">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="426.912328" y="230.100569" transform="rotate(-45 426.912328 230.100569)">FRI_V_2</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="426.912328" y="230.100569" transform="rotate(-45 426.912328 230.100569)">FRI_V_2</text>
      </g>
     </g>
     <g id="xtick_45">
      <g id="line2d_51"/>
      <g id="text_29">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="446.418673" y="230.100569" transform="rotate(-45 446.418673 230.100569)">FRI_V_3</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="446.418673" y="230.100569" transform="rotate(-45 446.418673 230.100569)">FRI_V_3</text>
      </g>
     </g>
     <g id="xtick_46">
      <g id="line2d_52"/>
      <g id="text_30">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="465.925018" y="230.100569" transform="rotate(-45 465.925018 230.100569)">FRI_V_4</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="465.925018" y="230.100569" transform="rotate(-45 465.925018 230.100569)">FRI_V_4</text>
      </g>
     </g>
     <g id="xtick_47">
      <g id="line2d_53"/>
      <g id="text_31">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="485.431363" y="230.100569" transform="rotate(-45 485.431363 230.100569)">FRI_V_5</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="485.431363" y="230.100569" transform="rotate(-45 485.431363 230.100569)">FRI_V_5</text>
      </g>
     </g>
     <g id="xtick_48">
      <g id="line2d_54"/>
      <g id="text_32">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="504.937707" y="230.100569" transform="rotate(-45 504.937707 230.100569)">FRI_V_6</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="504.937707" y="230.100569" transform="rotate(-45 504.937707 230.100569)">FRI_V_6</text>
      </g>
     </g>
    </g>
@@ -742,7 +742,7 @@ z
       </g>
      </g>
      <g id="text_33">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="225.695893" transform="rotate(-0 35.499213 225.695893)">0</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="225.695893" transform="rotate(-0 35.499213 225.695893)">0</text>
      </g>
     </g>
     <g id="ytick_8">
@@ -752,7 +752,7 @@ z
       </g>
      </g>
      <g id="text_34">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="207.660785" transform="rotate(-0 35.499213 207.660785)">20</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="207.660785" transform="rotate(-0 35.499213 207.660785)">20</text>
      </g>
     </g>
     <g id="ytick_9">
@@ -762,7 +762,7 @@ z
       </g>
      </g>
      <g id="text_35">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="189.625677" transform="rotate(-0 35.499213 189.625677)">40</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="189.625677" transform="rotate(-0 35.499213 189.625677)">40</text>
      </g>
     </g>
     <g id="ytick_10">
@@ -772,7 +772,7 @@ z
       </g>
      </g>
      <g id="text_36">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="171.590569" transform="rotate(-0 35.499213 171.590569)">60</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="171.590569" transform="rotate(-0 35.499213 171.590569)">60</text>
      </g>
     </g>
     <g id="ytick_11">
@@ -782,7 +782,7 @@ z
       </g>
      </g>
      <g id="text_37">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="153.555461" transform="rotate(-0 35.499213 153.555461)">80</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="153.555461" transform="rotate(-0 35.499213 153.555461)">80</text>
      </g>
     </g>
     <g id="ytick_12">
@@ -792,12 +792,12 @@ z
       </g>
      </g>
      <g id="text_38">
-      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="135.520353" transform="rotate(-0 35.499213 135.520353)">100</text>
+      <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #222222" x="35.499213" y="135.520353" transform="rotate(-0 35.499213 135.520353)">100</text>
      </g>
     </g>
     <g id="text_39">
-     <text style="font-size: 7px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(11.872797 207.413338) rotate(-90)">Reads assigned to</text>
-     <text style="font-size: 7px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(19.491586 200.981541) rotate(-90)">transcripts (%)</text>
+     <text style="font-size: 7px; font-family: 'Liberation Sans', sans-serif; fill: #222222" transform="translate(11.87307 207.413338) rotate(-90)">Reads assigned to</text>
+     <text style="font-size: 7px; font-family: 'Liberation Sans', sans-serif; fill: #222222" transform="translate(19.491722 200.981541) rotate(-90)">transcripts (%)</text>
     </g>
    </g>
    <g id="line2d_61">
@@ -819,15 +819,15 @@ L 513.552756 223.511811
     <g id="patch_56">
      <path d="M 472.100412 151.670992 
 L 514.152756 151.670992 
-L 514.152756 145.775777 
-L 472.100412 145.775777 
+L 514.152756 145.778609 
+L 472.100412 145.778609 
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #555555" x="513.552756" y="150.018746" transform="rotate(-0 513.552756 150.018746)">QC threshold 80%</text>
+    <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: end; fill: #555555" x="513.552756" y="150.018746" transform="rotate(-0 513.552756 150.018746)">QC threshold 80%</text>
    </g>
    <g id="text_41">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="8.455465" y="128.045656" transform="rotate(-0 8.455465 128.045656)">b</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="8.455465" y="128.045656" transform="rotate(-0 8.455465 128.045656)">b</text>
    </g>
   </g>
   <g id="legend_1">
@@ -850,7 +850,7 @@ z
     </g>
    </g>
    <g id="text_42">
-    <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="157.775547" y="9.768164" transform="rotate(-0 157.775547 9.768164)">Col, not vernalised</text>
+    <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="157.775547" y="9.768164" transform="rotate(-0 157.775547 9.768164)">Col, not vernalised</text>
    </g>
    <g id="line2d_63">
     <defs>
@@ -866,7 +866,7 @@ z
     </g>
    </g>
    <g id="text_43">
-    <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="236.26586" y="9.768164" transform="rotate(-0 236.26586 9.768164)">Col-FRI, not vernalised</text>
+    <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="236.26586" y="9.768164" transform="rotate(-0 236.26586 9.768164)">Col-FRI, not vernalised</text>
    </g>
    <g id="line2d_64">
     <defs>
@@ -881,7 +881,7 @@ z
     </g>
    </g>
    <g id="text_44">
-    <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="326.418672" y="9.768164" transform="rotate(-0 326.418672 9.768164)">Col-FRI, vernalised</text>
+    <text style="font-size: 6px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="326.418672" y="9.768164" transform="rotate(-0 326.418672 9.768164)">Col-FRI, vernalised</text>
    </g>
   </g>
  </g>

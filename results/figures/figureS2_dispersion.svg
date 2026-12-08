@@ -52,11 +52,11 @@ L 0 2.5
      </g>
      <g id="text_1">
       <!-- $\mathdefault{10^{1}}$ -->
-      <g style="fill: #222222" transform="translate(61.914729 175.912913)">
+      <g style="fill: #222222" transform="translate(61.914729 175.852913)">
        <text>
-        <tspan x="0" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">1</tspan>
-        <tspan x="3.336914" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">0</tspan>
-        <tspan x="6.728242" y="-2.98125" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">1</tspan>
+        <tspan x="0" y="-0.892188" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
+        <tspan x="3.336914" y="-0.892188" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">0</tspan>
+        <tspan x="6.729336" y="-3.1125" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
        </text>
       </g>
      </g>
@@ -69,11 +69,11 @@ L 0 2.5
      </g>
      <g id="text_2">
       <!-- $\mathdefault{10^{2}}$ -->
-      <g style="fill: #222222" transform="translate(99.154422 175.912913)">
+      <g style="fill: #222222" transform="translate(99.154422 175.852913)">
        <text>
-        <tspan x="0" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">1</tspan>
-        <tspan x="3.336914" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">0</tspan>
-        <tspan x="6.728242" y="-2.98125" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">2</tspan>
+        <tspan x="0" y="-0.848438" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
+        <tspan x="3.336914" y="-0.848438" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">0</tspan>
+        <tspan x="6.729336" y="-3.06875" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">2</tspan>
        </text>
       </g>
      </g>
@@ -86,11 +86,11 @@ L 0 2.5
      </g>
      <g id="text_3">
       <!-- $\mathdefault{10^{3}}$ -->
-      <g style="fill: #222222" transform="translate(136.394115 175.912913)">
+      <g style="fill: #222222" transform="translate(136.394115 175.852913)">
        <text>
-        <tspan x="0" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">1</tspan>
-        <tspan x="3.336914" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">0</tspan>
-        <tspan x="6.728242" y="-2.98125" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">3</tspan>
+        <tspan x="0" y="-0.848438" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
+        <tspan x="3.336914" y="-0.848438" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">0</tspan>
+        <tspan x="6.729336" y="-3.06875" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">3</tspan>
        </text>
       </g>
      </g>
@@ -103,11 +103,11 @@ L 0 2.5
      </g>
      <g id="text_4">
       <!-- $\mathdefault{10^{4}}$ -->
-      <g style="fill: #222222" transform="translate(173.633807 175.912913)">
+      <g style="fill: #222222" transform="translate(173.633807 175.852913)">
        <text>
-        <tspan x="0" y="-0.815625" style="font-size: 6px; font-family: 'Arial'; fill: #222222">1</tspan>
-        <tspan x="3.336914" y="-0.815625" style="font-size: 6px; font-family: 'Arial'; fill: #222222">0</tspan>
-        <tspan x="6.728242" y="-2.992188" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">4</tspan>
+        <tspan x="0" y="-0.892188" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
+        <tspan x="3.336914" y="-0.892188" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">0</tspan>
+        <tspan x="6.729336" y="-3.1125" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">4</tspan>
        </text>
       </g>
      </g>
@@ -122,9 +122,9 @@ L 0 2.5
       <!-- $\mathdefault{10^{5}}$ -->
       <g style="fill: #222222" transform="translate(210.8735 175.852913)">
        <text>
-        <tspan x="0" y="-0.859375" style="font-size: 6px; font-family: 'Arial'; fill: #222222">1</tspan>
-        <tspan x="3.336914" y="-0.859375" style="font-size: 6px; font-family: 'Arial'; fill: #222222">0</tspan>
-        <tspan x="6.728242" y="-3.035937" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">5</tspan>
+        <tspan x="0" y="-0.892188" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
+        <tspan x="3.336914" y="-0.892188" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">0</tspan>
+        <tspan x="6.729336" y="-3.1125" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">5</tspan>
        </text>
       </g>
      </g>
@@ -443,7 +443,7 @@ L 0 2
      </g>
     </g>
     <g id="text_6">
-     <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="143.801575" y="186.2718" transform="rotate(-0 143.801575 186.2718)">Mean normalised count</text>
+     <text style="font-size: 7px; font-family: 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222222" x="143.801575" y="186.2118" transform="rotate(-0 143.801575 186.2118)">Mean normalised count</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -460,12 +460,12 @@ L -2.5 0
      </g>
      <g id="text_7">
       <!-- $\mathdefault{10^{-4}}$ -->
-      <g style="fill: #222222" transform="translate(25.188189 167.302913)">
+      <g style="fill: #222222" transform="translate(25.188189 167.272913)">
        <text>
-        <tspan x="0" y="-0.815625" style="font-size: 6px; font-family: 'Arial'; fill: #222222">1</tspan>
-        <tspan x="3.336914" y="-0.815625" style="font-size: 6px; font-family: 'Arial'; fill: #222222">0</tspan>
-        <tspan x="6.728242" y="-2.992188" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">−</tspan>
-        <tspan x="9.180977" y="-2.992188" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">4</tspan>
+        <tspan x="0" y="-0.892188" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
+        <tspan x="3.336914" y="-0.892188" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">0</tspan>
+        <tspan x="6.729336" y="-3.1125" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">−</tspan>
+        <tspan x="9.18207" y="-3.1125" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">4</tspan>
        </text>
       </g>
      </g>
@@ -478,12 +478,12 @@ L -2.5 0
      </g>
      <g id="text_8">
       <!-- $\mathdefault{10^{-3}}$ -->
-      <g style="fill: #222222" transform="translate(25.188189 139.811482)">
+      <g style="fill: #222222" transform="translate(25.188189 139.781482)">
        <text>
-        <tspan x="0" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">1</tspan>
-        <tspan x="3.336914" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">0</tspan>
-        <tspan x="6.728242" y="-2.98125" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">−</tspan>
-        <tspan x="9.180977" y="-2.98125" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">3</tspan>
+        <tspan x="0" y="-0.848438" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
+        <tspan x="3.336914" y="-0.848438" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">0</tspan>
+        <tspan x="6.729336" y="-3.06875" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">−</tspan>
+        <tspan x="9.18207" y="-3.06875" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">3</tspan>
        </text>
       </g>
      </g>
@@ -496,12 +496,12 @@ L -2.5 0
      </g>
      <g id="text_9">
       <!-- $\mathdefault{10^{-2}}$ -->
-      <g style="fill: #222222" transform="translate(25.188189 112.32005)">
+      <g style="fill: #222222" transform="translate(25.188189 112.29005)">
        <text>
-        <tspan x="0" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">1</tspan>
-        <tspan x="3.336914" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">0</tspan>
-        <tspan x="6.728242" y="-2.98125" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">−</tspan>
-        <tspan x="9.180977" y="-2.98125" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">2</tspan>
+        <tspan x="0" y="-0.848438" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
+        <tspan x="3.336914" y="-0.848438" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">0</tspan>
+        <tspan x="6.729336" y="-3.06875" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">−</tspan>
+        <tspan x="9.18207" y="-3.06875" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">2</tspan>
        </text>
       </g>
      </g>
@@ -514,12 +514,12 @@ L -2.5 0
      </g>
      <g id="text_10">
       <!-- $\mathdefault{10^{-1}}$ -->
-      <g style="fill: #222222" transform="translate(25.188189 84.828618)">
+      <g style="fill: #222222" transform="translate(25.188189 84.798618)">
        <text>
-        <tspan x="0" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">1</tspan>
-        <tspan x="3.336914" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">0</tspan>
-        <tspan x="6.728242" y="-2.98125" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">−</tspan>
-        <tspan x="9.180977" y="-2.98125" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">1</tspan>
+        <tspan x="0" y="-0.892188" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
+        <tspan x="3.336914" y="-0.892188" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">0</tspan>
+        <tspan x="6.729336" y="-3.1125" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">−</tspan>
+        <tspan x="9.18207" y="-3.1125" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
        </text>
       </g>
      </g>
@@ -532,11 +532,11 @@ L -2.5 0
      </g>
      <g id="text_11">
       <!-- $\mathdefault{10^{0}}$ -->
-      <g style="fill: #222222" transform="translate(27.648189 57.337186)">
+      <g style="fill: #222222" transform="translate(27.648189 57.307186)">
        <text>
-        <tspan x="0" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">1</tspan>
-        <tspan x="3.336914" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">0</tspan>
-        <tspan x="6.728242" y="-2.98125" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">0</tspan>
+        <tspan x="0" y="-0.848438" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
+        <tspan x="3.336914" y="-0.848438" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">0</tspan>
+        <tspan x="6.729336" y="-3.06875" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">0</tspan>
        </text>
       </g>
      </g>
@@ -549,11 +549,11 @@ L -2.5 0
      </g>
      <g id="text_12">
       <!-- $\mathdefault{10^{1}}$ -->
-      <g style="fill: #222222" transform="translate(27.648189 29.845755)">
+      <g style="fill: #222222" transform="translate(27.648189 29.815755)">
        <text>
-        <tspan x="0" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">1</tspan>
-        <tspan x="3.336914" y="-0.804688" style="font-size: 6px; font-family: 'Arial'; fill: #222222">0</tspan>
-        <tspan x="6.728242" y="-2.98125" style="font-size: 4.2px; font-family: 'Arial'; fill: #222222">1</tspan>
+        <tspan x="0" y="-0.892188" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
+        <tspan x="3.336914" y="-0.892188" style="font-size: 6px; font-family: 'Liberation Sans'; fill: #222222">0</tspan>
+        <tspan x="6.729336" y="-3.1125" style="font-size: 4.2px; font-family: 'Liberation Sans'; fill: #222222">1</tspan>
        </text>
       </g>
      </g>
@@ -865,8 +865,8 @@ L -2 0
      </g>
     </g>
     <g id="text_13">
-     <text style="font-size: 7px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(11.57146 135.744899) rotate(-90)">Dispersion (plant-to-plant noise</text>
-     <text style="font-size: 7px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(19.19025 110.262165) rotate(-90)">within a group)</text>
+     <text style="font-size: 7px; font-family: 'Liberation Sans', sans-serif; fill: #222222" transform="translate(11.571734 135.744899) rotate(-90)">Dispersion (plant-to-plant noise</text>
+     <text style="font-size: 7px; font-family: 'Liberation Sans', sans-serif; fill: #222222" transform="translate(19.190386 110.262165) rotate(-90)">within a group)</text>
     </g>
    </g>
    <g id="line2d_99">
@@ -922,7 +922,7 @@ z
      </g>
     </g>
     <g id="text_14">
-     <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="159.330586" y="18.061397" transform="rotate(-0 159.330586 18.061397)">Per gene</text>
+     <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="159.330586" y="18.061397" transform="rotate(-0 159.330586 18.061397)">Per gene</text>
     </g>
     <g id="line2d_101">
      <defs>
@@ -933,20 +933,20 @@ z
 " style="stroke: #bbbbbb; stroke-linejoin: miter"/>
      </defs>
      <g>
-      <use xlink:href="#m86f226ff99" x="150.330586" y="23.503877" style="fill: #bbbbbb; stroke: #bbbbbb; stroke-linejoin: miter"/>
+      <use xlink:href="#m86f226ff99" x="150.330586" y="23.503779" style="fill: #bbbbbb; stroke: #bbbbbb; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_15">
-     <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="159.330586" y="25.253877" transform="rotate(-0 159.330586 25.253877)">Per gene, below 0.0001 (848 genes)</text>
+     <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="159.330586" y="25.253779" transform="rotate(-0 159.330586 25.253779)">Per gene, below 0.0001 (848 genes)</text>
     </g>
     <g id="line2d_102">
-     <path d="M 145.330586 30.696357 
-L 150.330586 30.696357 
-L 155.330586 30.696357 
+     <path d="M 145.330586 30.696162 
+L 150.330586 30.696162 
+L 155.330586 30.696162 
 " style="fill: none; stroke: #d55e00; stroke-linecap: square"/>
     </g>
     <g id="text_16">
-     <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="159.330586" y="32.446357" transform="rotate(-0 159.330586 32.446357)">Fitted trend</text>
+     <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="159.330586" y="32.446162" transform="rotate(-0 159.330586 32.446162)">Fitted trend</text>
     </g>
     <g id="line2d_103">
      <defs>
@@ -963,11 +963,11 @@ z
 " style="stroke: #0072b2"/>
      </defs>
      <g>
-      <use xlink:href="#md097704835" x="150.330586" y="37.88874" style="fill: #0072b2; stroke: #0072b2"/>
+      <use xlink:href="#md097704835" x="150.330586" y="37.888545" style="fill: #0072b2; stroke: #0072b2"/>
      </g>
     </g>
     <g id="text_17">
-     <text style="font-size: 5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="159.330586" y="39.63874" transform="rotate(-0 159.330586 39.63874)">Final (used in tests)</text>
+     <text style="font-size: 5px; font-family: 'Liberation Sans', sans-serif; text-anchor: start; fill: #222222" x="159.330586" y="39.638545" transform="rotate(-0 159.330586 39.638545)">Final (used in tests)</text>
     </g>
    </g>
   </g>
